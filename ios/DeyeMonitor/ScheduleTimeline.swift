@@ -8,6 +8,12 @@ struct ScheduleTimeline: View {
     /// Local midnights that can be shown: yesterday, today and tomorrow once YASNO has published it.
     let days: [Date]
     let now: Date
+    /// Grid state now: colours the current-time marker green or red.
+    var gridOn: Bool? = nil
+    /// Starts of real outages that were not in the schedule (аварійні).
+    var emergency: Set<Date> = []
+    /// Starts of real outages on days YASNO published a schedule for (so "off-schedule" can be judged).
+    var planKnown: Set<Date> = []
 
     enum Kind { case plan, fact }
     struct Item: Equatable {
@@ -47,7 +53,8 @@ struct ScheduleTimeline: View {
                 .pickerStyle(.segmented)
             }
             GeometryReader { geo in
-                    TimelineCanvas(plan: plan, fact: fact, range: range, now: now, selected: selected,
+                    TimelineCanvas(plan: plan, fact: fact, range: range, now: now, gridOn: gridOn,
+                                   emergency: emergency, selected: selected,
                                    left: left, span: span)
                         .contentShape(Rectangle())
                         .simultaneousGesture(drag(width: geo.size.width))
@@ -61,7 +68,8 @@ struct ScheduleTimeline: View {
             legend
             controls
             if let selected {
-                ScheduleItemDetail(item: selected, plan: plan, fact: fact, now: now)
+                ScheduleItemDetail(item: selected, plan: plan, fact: fact, now: now,
+                                   emergency: emergency, planKnown: planKnown)
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
@@ -80,7 +88,13 @@ struct ScheduleTimeline: View {
             }
             HStack(spacing: 5) {
                 RoundedRectangle(cornerRadius: 3).fill(Theme.critical).frame(width: 16, height: 7)
-                Text("фактично без світла")
+                Text("фактично")
+            }
+            if fact.contains(where: { emergency.contains($0.start) && range.intersects($0) }) {
+                HStack(spacing: 5) {
+                    RoundedRectangle(cornerRadius: 3).fill(Theme.warning).frame(width: 16, height: 7)
+                    Text("аварійно")
+                }
             }
         }
         .font(.caption).foregroundStyle(.secondary)
@@ -207,6 +221,8 @@ private struct TimelineCanvas: View, Animatable {
     let fact: [DateInterval]
     let range: DateInterval
     let now: Date
+    let gridOn: Bool?
+    let emergency: Set<Date>
     let selected: ScheduleTimeline.Item?
     var left: TimeInterval
     var span: TimeInterval
@@ -271,19 +287,27 @@ private struct TimelineCanvas: View, Animatable {
                 let path = Path(roundedRect: CGRect(x: a, y: top + Self.factInset, width: max(4, b - a),
                                                     height: Self.trackH - Self.factInset - 6), cornerRadius: 6)
                 let isSel = selected == ScheduleTimeline.Item(kind: .fact, interval: i)
-                ctx.fill(path, with: .color(Theme.critical.opacity(isSel ? 1 : 0.88)))
+                let urgent = emergency.contains(i.start)  // off-schedule: amber, so it stands out from planned ones
+                ctx.fill(path, with: .color((urgent ? Theme.warning : Theme.critical).opacity(isSel ? 1 : 0.9)))
                 if isSel { ctx.stroke(path, with: .color(.primary), lineWidth: 2) }
                 let ongoing = i.end >= now.addingTimeInterval(-60)
-                label("\(Fmt.time(i.start))–\(ongoing ? "зараз" : Fmt.time(i.end))", from: a, to: b,
-                      y: top + Self.factInset + (Self.trackH - Self.factInset - 6) / 2, color: .white, minWidth: 78)
+                label("\(urgent ? "⚠︎ " : "")\(Fmt.time(i.start))–\(ongoing ? "зараз" : Fmt.time(i.end))", from: a, to: b,
+                      y: top + Self.factInset + (Self.trackH - Self.factInset - 6) / 2,
+                      color: urgent ? .black.opacity(0.85) : .white, minWidth: 78)
             }
 
-            // now
+            // now: the current time in a pill, green while the grid is on, red while it's off
             if nx >= 0 && nx <= w {
+                let tint: Color = gridOn == true ? Theme.good : gridOn == false ? Theme.critical : .primary
                 var line = Path(); line.move(to: CGPoint(x: nx, y: top - 3)); line.addLine(to: CGPoint(x: nx, y: bottom + 3))
-                ctx.stroke(line, with: .color(.primary), lineWidth: 2.5)
-                ctx.draw(Text("зараз").font(.caption2.weight(.bold)).foregroundStyle(.primary),
-                         at: CGPoint(x: min(max(nx, 20), w - 20), y: 8), anchor: .center)
+                ctx.stroke(line, with: .color(tint), lineWidth: 2.5)
+                let pillW: CGFloat = 50, pillH: CGFloat = 18
+                let cx = min(max(nx, pillW / 2), w - pillW / 2)
+                let pill = Path(roundedRect: CGRect(x: cx - pillW / 2, y: 0, width: pillW, height: pillH), cornerRadius: pillH / 2)
+                ctx.fill(pill, with: .color(tint))
+                ctx.draw(Text(Fmt.time(now)).font(.caption2.weight(.bold)).monospacedDigit()
+                            .foregroundStyle(gridOn == nil ? Color(.systemBackground) : .white),
+                         at: CGPoint(x: cx, y: pillH / 2), anchor: .center)
             }
         }
     }
@@ -309,6 +333,8 @@ private struct ScheduleItemDetail: View {
     let plan: [DateInterval]
     let fact: [DateInterval]
     let now: Date
+    let emergency: Set<Date>
+    let planKnown: Set<Date>
 
     var body: some View {
         let i = item.interval
@@ -326,13 +352,17 @@ private struct ScheduleItemDetail: View {
                     row("checkmark.circle.fill", Theme.good, "Поки що світло є", "за графіком мали вимкнути о \(Fmt.time(i.start))")
                 }
             } else {
-                row("bolt.slash.fill", Theme.critical, "Без світла \(span(i))",
+                let urgent = emergency.contains(i.start)
+                row("bolt.slash.fill", urgent ? Theme.warning : Theme.critical, "Без світла \(span(i))",
                     "\(Fmt.dayMonth(i.start)) · \(Fmt.duration((ongoing(i) ? now : i.end).timeIntervalSince(i.start)))" + (ongoing(i) ? " і триває" : ""))
+                if urgent {
+                    row("exclamationmark.triangle.fill", Theme.warning, "Аварійне відключення", "почалось поза графіком YASNO")
+                }
                 if let p = plan.first(where: { $0.intersects(i) }) {
                     row("calendar", .secondary, "За графіком \(Fmt.slot(p))",
                         "вимкнули \(delta(i.start, p.start))" + (ongoing(i) ? "" : ", дали \(delta(i.end, p.end))"))
-                } else {
-                    row("exclamationmark.triangle.fill", Theme.warning, "Поза графіком", "у плані на цей час відключення не було")
+                } else if !urgent && !planKnown.contains(i.start) {
+                    row("calendar", .secondary, "Графіка на цей день немає", "YASNO публікує лише сьогодні й завтра")
                 }
             }
         }

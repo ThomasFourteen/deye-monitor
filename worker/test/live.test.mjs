@@ -243,4 +243,26 @@ if (nowMin + 15 < 1440) {
   assert.match(msg, /За графіком до \d\d:\d\d: дали на 1[45] хв раніше/);   // nowMin is floored
   assert.match(msg, /Витрачено: 2%/);
 }
+// an outage outside the schedule is an emergency one; inside a slot the bot says until when
+if (nowMin >= 60 && nowMin + 120 < 1440) {
+  yasno["9.1"].today = day(midnight, [{ start: nowMin + 90, end: nowMin + 120, type: "Definite" }]);
+  await tick({ v: 231, soc: 90 }); await tick({ v: 0, soc: 90 });
+  assert.match(last(/Світло вимкнули/), /Аварійне відключення[\s\S]*Наступне за графіком/);
+  await tick({ v: 231, soc: 90 });
+  assert.match(last(/Світло дали/), /Аварійне: поза графіком/);
+  yasno["9.1"].today = day(midnight, [{ start: nowMin - 10, end: nowMin + 60, type: "Definite" }]);
+  await tick({ v: 0, soc: 90 });
+  assert.match(last(/Світло вимкнули/), /📅 За графіком до \d\d:\d\d/);
+  assert.doesNotMatch(last(/Світло вимкнули/), /Аварійне/);
+  await tick({ v: 231, soc: 90 });
+}
+// YASNO drops the schedule ("екстрені відключення"): one warning, and outages are flagged
+yasno["9.1"].today = day(midnight, [], "EmergencyShutdowns");
+const emergencyMsgs = () => sent.filter((m) => /Екстрені відключення сьогодні/.test(m)).length;
+const e0 = emergencyMsgs();
+await tick({ v: 231 }); await tick({ v: 231 });
+assert.equal(emergencyMsgs(), e0 + 1);
+await tick({ v: 0 });
+assert.match(last(/Світло вимкнули/), /Екстрені відключення<\/b> — графік зараз не діє/);
+await tick({ v: 231 });
 console.log("worker tests passed:", sent.length, "messages");

@@ -79,6 +79,27 @@ extension Schedule {
         }
         return nil
     }
+
+    /// Slack around a slot: the grid company often switches a little early or late.
+    static let slack: TimeInterval = 30 * 60
+
+    /// Was an outage that began at `start` an emergency one (not in the schedule)? nil when YASNO
+    /// says nothing about that day (e.g. yesterday, or the schedule isn't published yet).
+    func isEmergency(startedAt start: Date) -> Bool? {
+        let day = [today, tomorrow].compactMap { $0 }.first { d in
+            guard let s = d.start else { return false }
+            return start >= s && start < s.addingTimeInterval(86400)
+        }
+        guard let day else { return nil }
+        if day.status == "EmergencyShutdowns" { return true }
+        guard day.applies else { return nil }
+        return !mergedSlots.contains { start >= $0.start.addingTimeInterval(-Self.slack) && start < $0.end }
+    }
+
+    /// The planned slot going on right now, if any.
+    func currentSlot(now: Date = .now) -> DateInterval? {
+        mergedSlots.first { $0.contains(now) }
+    }
 }
 
 struct ScheduleDay: Decodable {

@@ -116,6 +116,12 @@ private struct Hero: View {
                     Text("за графіком мали увімкнути о \(Fmt.time(end)) — запізнюються на \(Fmt.duration(Date.now.timeIntervalSince(end)))")
                         .font(.subheadline).foregroundStyle(Theme.warning)
                 }
+                if state == .off, schedule?.isEmergency(startedAt: since) == true {
+                    Label(schedule?.today?.status == "EmergencyShutdowns" ? "екстрені відключення — графік не діє"
+                                                                          : "аварійне відключення — у графіку його немає",
+                          systemImage: "exclamationmark.triangle.fill")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.warning)
+                }
             } else if live.beyondDay == true {
                 Text("понад добу").font(.display(44))
             }

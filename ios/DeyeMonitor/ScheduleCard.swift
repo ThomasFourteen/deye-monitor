@@ -8,7 +8,11 @@ struct ScheduleCard: View {
     let stats: Stats?
 
     var body: some View {
-        let now = Date.now
+        // re-render every minute so the time marker and the headline stay current
+        TimelineView(.everyMinute) { ctx in content(now: ctx.date) }
+    }
+
+    private func content(now: Date) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 SectionLabel(text: "Графік · група \(schedule.group)")
@@ -22,7 +26,9 @@ struct ScheduleCard: View {
             let yesterday0 = cal.date(byAdding: .day, value: -1, to: today0) ?? today0.addingTimeInterval(-86400)
             let days = [yesterday0, today0] + (last0 > today0 ? [last0] : [])
             let facts = actual(in: DateInterval(start: yesterday0, end: now), now: now)
-            ScheduleTimeline(plan: planned, fact: facts, days: days, now: now)
+            ScheduleTimeline(plan: planned, fact: facts, days: days, now: now, gridOn: live?.gridOn,
+                             emergency: Set(facts.filter { schedule.isEmergency(startedAt: $0.start) == true }.map(\.start)),
+                             planKnown: Set(facts.filter { schedule.isEmergency(startedAt: $0.start) != nil }.map(\.start)))
             VStack(alignment: .leading, spacing: 4) {
                 if let today = schedule.today { summary("Сьогодні", today) }
                 if let tomorrow = schedule.tomorrow { summary("Завтра", tomorrow) }
@@ -38,11 +44,27 @@ struct ScheduleCard: View {
         let today = schedule.today
         let slots = (today?.applies == true ? today?.intervals : nil) ?? []
         let tomorrowSlots = (schedule.tomorrow?.applies == true ? schedule.tomorrow?.intervals : nil) ?? []
-        if let today, !today.applies {
+        let gridOff = live?.gridOn == false && live?.stale != true
+        let since = live?.sinceDate
+        if let today, today.status == "EmergencyShutdowns" {
+            line("exclamationmark.triangle.fill", "Екстрені відключення — графік не діє",
+                 gridOff ? "світла немає\(since.map { " з \(Fmt.time($0))" } ?? "")" : "світло може зникнути будь-коли", tint: Theme.warning)
+        } else if let today, !today.applies {
             line("calendar.badge.clock", today.statusText.capitalizedFirst, nil)
+        } else if gridOff, let since, schedule.isEmergency(startedAt: since) == true {
+            // the power is off but the schedule didn't plan it
+            let next = (slots + tomorrowSlots).first { $0.start > now }
+            line("exclamationmark.triangle.fill", "Аварійне відключення",
+                 "поза графіком · без світла \(Fmt.duration(now.timeIntervalSince(since)))" +
+                 (next.map { " · за графіком далі \(Fmt.slot($0))" } ?? ""), tint: Theme.warning)
         } else if let cur = slots.first(where: { $0.contains(now) }) {
-            line("bolt.slash.fill", "За графіком світла немає до \(Fmt.slotEnd(cur))",
-                 "ще \(Fmt.duration(cur.end.timeIntervalSince(now)))")
+            if live?.gridOn == true {
+                line("bolt.fill", "За графіком зараз відключення до \(Fmt.slotEnd(cur))",
+                     "але світло поки є", tint: Theme.good)
+            } else {
+                line("bolt.slash.fill", "За графіком світла немає до \(Fmt.slotEnd(cur))",
+                     "ще \(Fmt.duration(cur.end.timeIntervalSince(now)))")
+            }
         } else if let next = (slots + tomorrowSlots).first(where: { $0.start > now }) {
             let isToday = slots.contains(next)
             line("clock.fill", "Наступне: \(isToday ? "" : "завтра ")\(Fmt.slot(next))",
@@ -53,10 +75,10 @@ struct ScheduleCard: View {
         }
     }
 
-    private func line(_ symbol: String, _ title: String, _ subtitle: String?) -> some View {
+    private func line(_ symbol: String, _ title: String, _ subtitle: String?, tint: Color? = nil) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol).font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(symbol == "checkmark.circle.fill" ? Theme.good : Theme.critical)
+                .foregroundStyle(tint ?? (symbol == "checkmark.circle.fill" ? Theme.good : Theme.critical))
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline).monospacedDigit()

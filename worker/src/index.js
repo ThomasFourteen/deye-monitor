@@ -33,6 +33,7 @@ const NOT_CHARGING_MIN = 60;            // grid back this long and the battery s
 // Planned outage schedule (YASNO / DTEK Kyiv). The group is a secret: YASNO_GROUP, e.g. "12.1".
 const YASNO_URL = "https://app.yasno.ua/api/blackout-service/public/shutdowns";
 const SCHEDULE_REMIND_MIN = 30;
+const SLOT_SLACK_S = 30 * 60;  // an outage starting this close before a slot still counts as planned
 // SmartThings (appliance energy). OAuth app credentials: ST_CLIENT_ID / ST_CLIENT_SECRET; tokens live in KV.
 // ST_WATCH: comma-separated device ids worth a reminder when the grid goes down (e.g. a boiler's smart plug).
 const ST_API = "https://api.smartthings.com/v1";
@@ -249,7 +250,7 @@ async function liveCheck(env) {
         `\n🔋 Батарея: ${socText}` + outageSummary(state, soc, wh) + (await planDiff(env, state.since, updated));
     } else {
       const h = runtimeHours(soc, (load || 0) + selfUse, wh);
-      text = `🔌 <b>Світло вимкнули</b> о ${clock(updated)}` + (was ? `\nБуло: ${was}` : "") +
+      text = `🔌 <b>Світло вимкнули</b> о ${clock(updated)}` + (await offContext(env, updated)) + (was ? `\nБуло: ${was}` : "") +
         `\n🔋 Батарея: ${socText} · навантаження ${load ?? "?"} Вт` +
         (h !== null ? `\n⏳ Вистачить ≈ ${duration(h * 3600)} (до ~${clock(updated + h * 3600)})` +
                       `\n<i>з урахуванням ≈ ${selfUse} Вт, які споживає сам інвертор</i>` : "");
@@ -351,6 +352,22 @@ function outageSummary(state, soc, wh = BATTERY_WH) {
   return `\n📉 Витрачено: ${used}% (≈ ${(used / 100 * wh / 1000).toFixed(2).replace(".", ",")} кВт·год)`;
 }
 
+/** Right when the power goes: planned ("за графіком до 17:30") or an emergency one (not in the schedule). */
+async function offContext(env, start) {
+  const sched = await schedule(env).catch(() => null);
+  const t = sched && sched.today;
+  if (!t) return "";
+  if (t.status === "EmergencyShutdowns") return "\n⚠️ <b>Екстрені відключення</b> — графік зараз не діє";
+  if (t.status !== "ScheduleApplies") return "";
+  const midnight = Date.parse(t.date) / 1000;
+  const slots = t.off.map(([s, e]) => [midnight + s * 60, midnight + e * 60]);
+  const slot = slots.find(([s, e]) => start >= s - SLOT_SLACK_S && start < e);
+  if (slot) return `\n📅 За графіком до ${slotText([(slot[0] - midnight) / 60, (slot[1] - midnight) / 60]).split("–")[1]}`;
+  const next = slots.find(([s]) => s > start);
+  return "\n⚠️ <b>Аварійне відключення</b> — у графіку його немає" +
+    (next ? `\nНаступне за графіком: ${slotText([(next[0] - midnight) / 60, (next[1] - midnight) / 60])}` : "");
+}
+
 /** How the outage matched the YASNO schedule: "за графіком 19:00–24:00 · вимкнули на 34 хв пізніше". */
 async function planDiff(env, start, end) {
   if (!start) return "";
@@ -363,7 +380,7 @@ async function planDiff(env, start, end) {
   if (start < midnight) {  // went out yesterday: today's schedule only knows when it should come back
     return slot && slot[0] === 0 ? `\n📅 За графіком до ${slotText(slot).split("–")[1]}: дали ${delta(end - (midnight + slot[1] * 60))}` : "";
   }
-  if (!slot) return "\n📅 Поза графіком";
+  if (!slot) return "\n⚠️ Аварійне: поза графіком";
   return `\n📅 За графіком ${slotText(slot)}: вимкнули ${delta(start - (midnight + slot[0] * 60))}, ` +
          `дали ${delta(end - (midnight + slot[1] * 60))}`;
 }
@@ -699,7 +716,19 @@ async function scheduleAlerts(env, state, save, ctx) {
   const { nowSec, soc, drawW } = ctx;
   const g = esc(sched.group);
   for (const [which, d] of [["today", sched.today], ["tomorrow", sched.tomorrow]]) {
-    if (!d || d.status !== "ScheduleApplies") continue;
+    if (!d) continue;
+    if (d.status === "EmergencyShutdowns") {  // YASNO dropped the schedule: say so once per day
+      const ekey = `${d.date}|emergency`, sk = which === "today" ? "schedToday" : "schedTomorrow";
+      if (state[sk] === ekey) continue;
+      const knownE = which === "today" && state.schedTomorrow === ekey;  // announced yesterday as "завтра"
+      state[sk] = ekey;
+      await save();
+      if (knownE) continue;
+      await sendMessage(env, `⚠️ <b>Екстрені відключення ${which === "today" ? "сьогодні" : "завтра"}</b> (група ${g})\n` +
+        "Графік не діє: світло можуть вимкнути будь-коли. Варто тримати батарею зарядженою.");
+      continue;
+    }
+    if (d.status !== "ScheduleApplies") continue;
     const key = `${d.date}|${JSON.stringify(d.off)}`;
     const stateKey = which === "today" ? "schedToday" : "schedTomorrow";
     if (state[stateKey] === key) continue;
