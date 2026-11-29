@@ -1,0 +1,33 @@
+{
+  "source" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/ios\/DeyeMonitor\/Shortcuts.swift",
+  "tables" : {
+    "AppShortcuts" : [
+      {
+        "appShortcutMetadata" : [
+          {
+            "actionIdentifier" : "PowerStatusIntent",
+            "index" : 0,
+            "parameterDisplayRepresentations" : {
+
+            },
+            "parameterTypes" : {
+
+            },
+            "title" : "Чи є світло?"
+          }
+        ],
+        "key" : "Is there power in ${applicationName}",
+        "location" : {
+          "startingColumn" : 0,
+          "startingLine" : 6
+        },
+        "values" : [
+          "Is there power in ${applicationName}",
+          "${applicationName} status",
+          "Чи є світло в ${applicationName}"
+        ]
+      }
+    ]
+  },
+  "version" : 2
+}

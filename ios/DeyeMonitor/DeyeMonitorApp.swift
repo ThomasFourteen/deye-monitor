@@ -46,7 +46,6 @@ final class Store: ObservableObject {
 struct ContentView: View {
     @StateObject private var store = Store()
     @Environment(\.scenePhase) private var phase
-    private let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
     var body: some View {
         let state = PowerState(store.response?.live)
@@ -63,8 +62,14 @@ struct ContentView: View {
         }
         .tint(state.accent)
         .sensoryFeedback(.impact(weight: .medium), trigger: store.response?.live?.gridOn)
-        .task { LiveActivityManager.demoIfRequested(); await store.refresh() }
-        .onReceive(timer) { _ in Task { await store.refresh() } }
+        .task {
+            LiveActivityManager.demoIfRequested()
+            // refresh every 30 s while the screen is up; the task is cancelled with the view
+            while !Task.isCancelled {
+                await store.refresh()
+                try? await Task.sleep(for: .seconds(30))
+            }
+        }
         .onChange(of: phase) { _, new in if new == .active { Task { await store.refresh() } } }
     }
 }

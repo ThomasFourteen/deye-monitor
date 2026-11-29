@@ -1,0 +1,179 @@
+[
+  {
+    "typeName": "DeyeWatchWidgets.PowerStatusIntent",
+    "mangledTypeName": "16DeyeWatchWidgets17PowerStatusIntentV",
+    "kind": "struct",
+    "file": "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Intents.swift",
+    "line": 22,
+    "conformances": [
+      "AppIntents.AppIntent",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.Sendable",
+      "Swift.SendableMetatype",
+      "Swift.BitwiseCopyable"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.AppIntent",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "Swift.BitwiseCopyable",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "PerformResult",
+        "substitutedTypeName": "some AppIntents.ProvidesDialog & AppIntents.ReturnsValue<Swift.String>",
+        "substitutedMangledTypeName": "16DeyeWatchWidgets17PowerStatusIntentV7performQryYaKFQOy_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ProvidesDialog",
+          "AppIntents.ReturnsValue"
+        ],
+        "opaqueTypeSameTypeRequirements": [
+          {
+            "typeAliasName": "AppIntents.IntentResult.Value",
+            "substitutedTypeName": "Swift.String",
+            "substitutedMangledTypeName": "SS"
+          }
+        ]
+      },
+      {
+        "typeAliasName": "SummaryContent",
+        "substitutedTypeName": "some AppIntents.ParameterSummary",
+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy16DeyeWatchWidgets011PowerStatusC0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ParameterSummary"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": [
+      {
+        "label": "title",
+        "type": "Foundation.LocalizedStringResource",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Intents.swift",
+        "line": 23,
+        "valueKind": "RawLiteral",
+        "value": "Чи є світло?"
+      },
+      {
+        "label": "description",
+        "type": "AppIntents.IntentDescription",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Intents.swift",
+        "line": 24,
+        "valueKind": "RawLiteral",
+        "value": "Чи є світло в квартирі, відколи, і заряд батареї Deye."
+      }
+    ]
+  },
+  {
+    "typeName": "DeyeWatchWidgets.OpenSvitloIntent",
+    "mangledTypeName": "16DeyeWatchWidgets16OpenSvitloIntentV",
+    "kind": "struct",
+    "file": "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Intents.swift",
+    "line": 33,
+    "conformances": [
+      "AppIntents.AppIntent",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.Sendable",
+      "Swift.SendableMetatype",
+      "Swift.BitwiseCopyable"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.AppIntent",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      },
+      {
+        "protocolName": "Swift.BitwiseCopyable",
+        "conformanceDefiningModule": "DeyeWatchWidgets"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "PerformResult",
+        "substitutedTypeName": "some AppIntents.IntentResult",
+        "substitutedMangledTypeName": "16DeyeWatchWidgets16OpenSvitloIntentV7performQryYaKFQOy_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.IntentResult"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      },
+      {
+        "typeAliasName": "SummaryContent",
+        "substitutedTypeName": "some AppIntents.ParameterSummary",
+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy16DeyeWatchWidgets010OpenSvitloC0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ParameterSummary"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": [
+      {
+        "label": "title",
+        "type": "Foundation.LocalizedStringResource",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Intents.swift",
+        "line": 34,
+        "valueKind": "RawLiteral",
+        "value": "Відкрити «Світло»"
+      },
+      {
+        "label": "openAppWhenRun",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Intents.swift",
+        "line": 35,
+        "valueKind": "RawLiteral",
+        "value": "true"
+      }
+    ]
+  }
+]

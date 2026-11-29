@@ -28,7 +28,6 @@ final class WatchStore: ObservableObject {
 struct WatchStatusView: View {
     @StateObject private var store = WatchStore()
     @Environment(\.scenePhase) private var phase
-    private let timer = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
     var body: some View {
         let state = PowerState(store.live)
@@ -70,8 +69,12 @@ struct WatchStatusView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .containerBackground(state.accent.gradient.opacity(0.35), for: .navigation)
-        .task { await store.refresh() }
-        .onReceive(timer) { _ in Task { await store.refresh() } }
+        .task {
+            while !Task.isCancelled {  // refresh every minute while the screen is up
+                await store.refresh()
+                try? await Task.sleep(for: .seconds(60))
+            }
+        }
         .onChange(of: phase) { _, new in if new == .active { Task { await store.refresh() } } }
     }
 }

@@ -1,0 +1,778 @@
+[
+  {
+    "isFramework" : true,
+    "moduleName" : "Accessibility",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Accessibility.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "ActivityKit",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/ActivityKit.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "AppIntents",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/AppIntents.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "AppIntentsTypeSupport",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/AppIntentsTypeSupport.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "Combine",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Combine.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "CoreAudio",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreAudio.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreData",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreData.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "CoreFoundation",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreFoundation.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreGraphics",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreGraphics.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "CoreImage",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreImage.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "CoreLocation",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreLocation.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreMedia",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreMedia.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreMotion",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreMotion.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreSpotlight",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreSpotlight.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreText",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreText.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreTransferable",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreTransferable.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreVideo",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/CoreVideo.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Darwin",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Darwin.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "DataDetection",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/DataDetection.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "DeveloperToolsSupport",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/DeveloperToolsSupport.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Dispatch",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Dispatch.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Distributed",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Distributed.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "ExtensionFoundation",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/ExtensionFoundation.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "FileProvider",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/FileProvider.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "Foundation",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Foundation.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "ImageIO",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/ImageIO.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Intents",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Intents.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Metal",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Metal.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "Network",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Network.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "OSLog",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/OSLog.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "ObjectiveC",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/ObjectiveC.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Observation",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Observation.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "QuartzCore",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/QuartzCore.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "RelevanceKit",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/RelevanceKit.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Spatial",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Spatial.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Swift",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Swift.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "SwiftUI",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/SwiftUI.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "SwiftUICore",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/SwiftUICore.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "Symbols",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/Symbols.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "System",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/System.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "UIKit",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/UIKit.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "UniformTypeIdentifiers",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/UniformTypeIdentifiers.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "WidgetKit",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/WidgetKit.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "XPC",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/XPC.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "_AppIntents_SwiftUI",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/_AppIntents_SwiftUI.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_Builtin_float",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/_Builtin_float.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_Concurrency",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/_Concurrency.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation1",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/_DarwinFoundation1.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation2",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/_DarwinFoundation2.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation3",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/_DarwinFoundation3.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_StringProcessing",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/_StringProcessing.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "os",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/os.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "simd",
+    "modulePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/swift\/iphonesimulator\/prebuilt-modules\/27.2\/simd.swiftmodule\/x86_64-apple-ios-simulator.swiftmodule"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/Accessibility.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Accessibility-2LXUKZWNHL6OYJN9WRICFLHF1.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Accessibility"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/ActivityKit.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/ActivityKit-53L7TNTZBOGJCHLX01KUPDQQ.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ActivityKit"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/AppIntents.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/AppIntents-JUCZ5NCULWKVL5I8HD425V7Q.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "AppIntents"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/AppIntentsTypeSupport.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/AppIntentsTypeSupport-91XG3CH0ODJ7IY238D5K4W7L2.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "AppIntentsTypeSupport"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CFNetwork.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CFNetwork-EKI737NUMR05R8S41DP4M4M7D.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CFNetwork"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreAudio.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreAudio-4MR6V5M87CEQHB34GNIIZMB3R.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreAudio"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreAudioTypes.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreAudioTypes-BO1KV7LN4WR2L2GAIRPW530OW.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreAudioTypes"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreData.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreData-DHV3P19SMJZHGPWHMR430P5BL.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreData"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreFoundation.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreFoundation-DPX6GUJS6D31VNST1VVGBGV6R.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreFoundation"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreGraphics.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreGraphics-AGSZ0AWDPYDZ0YWF6FFIVWICC.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreGraphics"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreImage.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreImage-DSZESRAN1I6DGO70V1PCAST9P.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreImage"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreLocation.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreLocation-AL7IATXH4OE2QNL686T8BZTWX.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreLocation"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreMedia.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreMedia-8KZ4NYY83TKWGP80Z97P8FOOV.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreMedia"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreMotion.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreMotion-7RUPW41C633XNDNSBPP9KMOJ5.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreMotion"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreSpotlight.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreSpotlight-DPZFOBJE89CKVIPYPMQJGKSFD.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreSpotlight"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreText.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreText-3DLCOQUYITRDC3KMUKMBYQ9XD.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreText"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreTransferable.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreTransferable-4XVR631DHPR1JGLPASY6W3KML.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreTransferable"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/CoreVideo.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/CoreVideo-99WQI0NQN3TJ34K48YD8Y22KQ.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreVideo"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/Darwin.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Darwin-13YS6D0Z96PMYWVYX38TW9QVG.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Darwin"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/DataDetection.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/DataDetection-3PUR9SI69NKXDH2JVDRXGRROB.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "DataDetection"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/DeveloperToolsSupport.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/DeveloperToolsSupport-EYIT974NXHYUKQQVFUD1DAETE.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "DeveloperToolsSupport"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/dispatch.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Dispatch-3AFSYC4AX4DBGOURHE1XRXBUY.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Dispatch"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/ExtensionFoundation.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/ExtensionFoundation-36BXUA7LHYBKDYG9J0AUXQD99.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ExtensionFoundation"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/FileProvider.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/FileProvider-7SXIYMDWB2BYRQHCJ2TRDV0B5.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "FileProvider"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/Foundation.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Foundation-3AD29HIDQMRXW43VEHVMOO141.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Foundation"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/IOSurface.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/IOSurface-6L63EL0GN9YMEX8J8999C05KA.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "IOSurface"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/ImageIO.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/ImageIO-2RIK4ZLKSMQ9M3SENKTR091BK.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ImageIO"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/Intents.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Intents-30O45N2IR3GXPA1YWBB93YNND.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Intents"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/DarwinBasic.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/MachO-D8698BOLVR1X800CKMA59HWLU.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "MachO"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/Metal.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Metal-81W4LXNYG1WTT7KSU7XVL35JY.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Metal"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/Network.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Network-9LOWZBXL43DEANJ40CWNI9DX9.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Network"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/OSLog.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/OSLog-92O6AESQ09YJDSEVN1SBDD6U2.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "OSLog"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/ObjectiveC.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/ObjectiveC-AGKBM4WBTRH514I0G92956MF3.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ObjectiveC"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/OpenGLES.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/OpenGLES-35L5LD369FYP2GIS1Y619D5P.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "OpenGLES"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/QuartzCore.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/QuartzCore-BV6Q62TEZ1COBUR2U5S0FJ08L.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "QuartzCore"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/RelevanceKit.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/RelevanceKit-1K5HWQSB1J70PC6HOQI1N4K8E.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "RelevanceKit"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/Security.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Security-19GR5EJ1QH87KJ49YDSGJ7WRU.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Security"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/Spatial\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Spatial-958DSKUQ7DGLNR2YHR13ZTDJE.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Spatial"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/lib\/swift\/shims\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/SwiftShims-CGUJOFPC24QCA15NY8U02CAOI.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "SwiftShims"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/SwiftUI.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/SwiftUI-3ILY5PYT5UWRBSPWP24HHYWQ6.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "SwiftUI"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/SwiftUICore.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/SwiftUICore-3P6YUTAC8Q5P0S3Q30GAHKQXN.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "SwiftUICore"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/Symbols.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/Symbols-DO4Z7GUFQ21V0T1307YU0EBLV.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Symbols"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/UIKit.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/UIKit-DJFCXMLRQ2OUY41ZARWD3GU2F.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "UIKit"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/SubFrameworks\/UIUtilities.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/UIUtilities-AO2QG43ERFDUP7LZNJMP2U3PG.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "UIUtilities"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/UniformTypeIdentifiers.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/UniformTypeIdentifiers-EIOXUF9U446TR9E9OKIIYDYQW.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "UniformTypeIdentifiers"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/UserNotifications.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/UserNotifications-DHQTUYSS8PVE3ANC2H9ANWV0O.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "UserNotifications"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/WidgetKit.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/WidgetKit-3FWAMSNGHRZCVEVPS3TWMSJMJ.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "WidgetKit"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/xpc.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/XPC-ESWR3642DXRUGOMBA2X14V5G0.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "XPC"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/DarwinFoundation1.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_AvailabilityInternal-AFNDMSJSWGYPT6XTCYGNHDJ5X.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_AvailabilityInternal"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_float-81WRB1QAZEHVL5JEAMZDGSF3N.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_float"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_intrinsics-6X5NLSCO5ZBQSI5JV1K8JLR5A.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_intrinsics"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_inttypes-EAA9QXC3NLFRD8XF7OY21GLKV.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_inttypes"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_limits-D2N8SL0IU5N29XTQBTI5IU90Z.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_limits"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_stdarg-6ROGTB55863JDHQWHCG8T4XWL.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdarg"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_stdatomic-4LTEYMNSA3COM10VFIMN9NBAR.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdatomic"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_stdbool-J2ELVSC5DMTLSKHHO4T11REV.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdbool"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_stddef-F47YJ5RDXDQTPLS6E1IQATXHA.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stddef"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_stdint-86PBBC6VIYY1UWAXR1UVD4OEH.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdint"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_Builtin_tgmath-4N2I26QMT25B5Z1XOC1JC2AK5.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_tgmath"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/DarwinFoundation1.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_DarwinFoundation1-1G04AMA2FWLVL9VIW7PWY7HJV.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation1"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/DarwinFoundation2.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_DarwinFoundation2-O0WCKJYW3OGFUTQ7JV10WA25.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation2"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/DarwinFoundation3.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_DarwinFoundation3-AWPT9ZHQ9XGZY0XXH3XV8L4Z7.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation3"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/System\/Library\/Frameworks\/_LocationEssentials.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_LocationEssentials-4NCSGTQ0K018MYE3LGIF1KEU4.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_LocationEssentials"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/lib\/swift\/shims\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/_SwiftConcurrencyShims-8YJ3C7ND5WVQ4EHF22UOAB1YH.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_SwiftConcurrencyShims"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/dnssd.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/dnssd-7IAVV7LPLUGQXV97998ZMHYF.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "dnssd"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/os.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/os-E4EAI9T1USO3YR0EI6NUOADO2.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "os"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/os.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/os_object-2SPSGDTLJFXU6JIRCK3KMN3NG.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "os_object"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/os.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/os_workgroup-1QQSC1M3XS40AG71SGCR8HCK.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "os_workgroup"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/ptrauth-45QCTH9EZ5U8BO0BGVPH79CL1.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ptrauth"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Toolchains\/XcodeDefault.xctoolchain\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/ptrcheck-6S1KP2676G52V2KPL2SM45ALS.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ptrcheck"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/simd\/module.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/simd-6T9TO83K0EEFZ2WGZVE3YIX6B.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "simd"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/c_standard_library.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/string_h-DXKI0FVA1KWQ1HWU70J2C7SNI.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "string_h"
+  },
+  {
+    "clangModuleMapPath" : "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator.sdk\/usr\/include\/DarwinFoundation2.modulemap",
+    "clangModulePath" : "\/Users\/dzen\/Library\/Application Support\/Claude\/scratch-workspaces\/d72e18e6-166c-493f-ac49-ed7d315d760c\/4a8f57cb-74fa-4abe-9fb6-855072704c72\/scratch-2026-11-24-e6a72a\/build-watchsim\/SDKExplicitPrecompiledModules\/sys_types-4IWM8LMRSKMV8TND36KJX0IEG.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "sys_types"
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "" : {
+    "const-values" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets-primary.swiftconstvalues",
+    "dependencies" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets-primary.d",
+    "diagnostics" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets-primary.dia",
+    "emit-module-dependencies" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets-primary-emit-module.dia",
+    "pch" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets-primary.swiftdeps"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/DeyeWidgets/DeyeWidgets.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/DeyeWidgets.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/DeyeWidgets/OutageLiveActivity.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/OutageLiveActivity.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/OutageLiveActivity.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/OutageLiveActivity.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/DeyeWidgets/PowerControl.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/PowerControl.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/PowerControl.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/PowerControl.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/APIClient.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/APIClient.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/APIClient.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/APIClient.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/BatteryMath.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/BatteryMath.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/BatteryMath.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/BatteryMath.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Design.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Design.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Design.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Design.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Format.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Format.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Format.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Format.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Intents.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Intents.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Intents.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Intents.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Models.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Models.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Models.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Models.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/OutageActivity.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/OutageActivity.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/OutageActivity.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/OutageActivity.o"
+  },
+  "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/ios/Shared/Theme.swift" : {
+    "index-unit-output-path" : "/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Theme.o",
+    "llvm-bc" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Theme.bc",
+    "object" : "/Users/dzen/Library/Application Support/Claude/scratch-workspaces/d72e18e6-166c-493f-ac49-ed7d315d760c/4a8f57cb-74fa-4abe-9fb6-855072704c72/scratch-2026-11-24-e6a72a/build-watchsim/Build/Intermediates.noindex/DeyeMonitor.build/Release-iphonesimulator/DeyeWidgets.build/Objects-normal/arm64/Theme.o"
+  }
+}

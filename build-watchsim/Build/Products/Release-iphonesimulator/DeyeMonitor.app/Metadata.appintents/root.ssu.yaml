@@ -1,0 +1,28 @@
+apiVersion: ssu/v1
+nlu:
+  shortcuts:
+    bundleIdentifier: com.olddzen.deyemonitor
+    intents:
+    - metadata:
+        name: PowerStatusIntent_0
+        title: Чи є світло?
+      corpuses:
+        training:
+        - locale: uk
+          utterances:
+          - Is there power in ${+applicationName}
+          - ${+applicationName} status
+          - Чи є світло в ${+applicationName}
+    - metadata:
+        name: +negative
+      corpuses:
+        training:
+        - locale: uk
+          utterances: []
+variables:
+- name: +applicationName
+  type: ssu/expansion
+  definitions:
+  - locale: uk
+    synomyms:
+    - Світло
