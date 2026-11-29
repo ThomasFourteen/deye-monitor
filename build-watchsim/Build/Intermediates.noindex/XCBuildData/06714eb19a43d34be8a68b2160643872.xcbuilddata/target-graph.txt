@@ -1,8 +1,0 @@
-Target dependency graph (4 targets)
-Target 'DeyeMonitor' in project 'DeyeMonitor'
-➜ Explicit dependency on target 'DeyeWidgets' in project 'DeyeMonitor'
-➜ Explicit dependency on target 'DeyeWatch' in project 'DeyeMonitor'
-Target 'DeyeWidgets' in project 'DeyeMonitor' (no dependencies)
-Target 'DeyeWatch' in project 'DeyeMonitor'
-➜ Explicit dependency on target 'DeyeWatchWidgets' in project 'DeyeMonitor'
-Target 'DeyeWatchWidgets' in project 'DeyeMonitor' (no dependencies)

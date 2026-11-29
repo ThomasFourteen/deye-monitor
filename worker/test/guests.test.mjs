@@ -10,7 +10,7 @@ const OWNER = "1", GUEST = "7", PASSWORD = "Sup3r-secret";
 const pwHash = crypto.createHash("sha256").update(PASSWORD).digest("hex");
 let sent = [], deleted = [], edits = [], tokenBodies = [];
 const devices = { owner: { v: 230, soc: 80 }, guest: { v: 228, soc: 70 } };
-const yasno = { "29.1": { today: { date: "2026-01-01T00:00:00+02:00", status: "ScheduleApplies", slots: [] } } };
+const yasno = { "12.1": { today: { date: "2026-01-01T00:00:00+02:00", status: "ScheduleApplies", slots: [] } } };
 
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
@@ -114,7 +114,7 @@ await press(GUEST, "g:inv:5000");
 assert.match(last(GUEST), /групу відключень/);
 await say(GUEST, "99.9");
 assert.match(last(GUEST), /Групи 99\.9 немає/);
-await say(GUEST, "29.1");
+await say(GUEST, "12.1");
 assert.ok(to(GUEST).some((m) => /Готово/.test(m.text)));
 assert.match(last(GUEST), /Світло є/);
 assert.match(last(OWNER), /Оля: Deye підключено/);
@@ -150,7 +150,7 @@ assert.equal(body.guest, true);
 assert.equal(body.data, null);
 assert.equal(body.live.gridOn, false);
 assert.equal(body.live.limits.inverterW, 5000);
-assert.equal(body.schedule.group, "29.1");
+assert.equal(body.schedule.group, "12.1");
 assert.equal((await api("8")).status, 403);
 r = await api(OWNER);
 assert.equal((await r.json()).live.limits.inverterW, 6000);
@@ -159,7 +159,7 @@ assert.equal((await worker.fetch(new Request("https://w/api/day?date=2026-01-01"
 
 // 8) the owner lists and removes; a denied stranger is ignored afterwards
 await say(OWNER, "/guests");
-assert.match(last(OWNER), /Оля — підключений, група 29\.1/);
+assert.match(last(OWNER), /Оля — підключений, група 12\.1/);
 await say("9", "/start");
 await press(OWNER, "g:no:9");
 assert.match(last("9"), /відхилив/);

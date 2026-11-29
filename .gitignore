@@ -12,8 +12,6 @@ ios/build/
 xcuserdata/
 DerivedData/
 ios/build-device/
-build-sim/
-build-device/
-build-mac/
+build-*/
 smartthings-app.json
 smartthings-app-secret.json

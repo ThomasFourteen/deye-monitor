@@ -168,7 +168,7 @@ function askEmail(env, id) {
 }
 
 function askGroup(env, id) {
-  return say(env, id, "Напиши свою <b>групу відключень YASNO</b>, наприклад <code>29.1</code>.\n" +
+  return say(env, id, "Напиши свою <b>групу відключень YASNO</b>, наприклад <code>12.1</code>.\n" +
     "Її видно на yasno.ua за твоєю адресою. Працює лише для Києва (ДТЕК Київські електромережі).",
     { inline_keyboard: [[{ text: "Без графіка", callback_data: "g:grp:none" }]] });
 }
@@ -257,7 +257,7 @@ async function pickInverter(env, all, g, sn) {
 
 async function setGroup(env, all, g, text) {
   const group = text.trim().replace(",", ".");
-  if (!/^\d{1,2}\.\d$/.test(group)) return say(env, g.id, "Група має вигляд <code>29.1</code>. Спробуй ще раз або натисни «Без графіка».");
+  if (!/^\d{1,2}\.\d$/.test(group)) return say(env, g.id, "Група має вигляд <code>12.1</code>. Спробуй ще раз або натисни «Без графіка».");
   const probe = await schedule(Object.assign(Object.create(env), { YASNO_GROUP: group, YASNO_REGION: KYIV.region,
                                                                     YASNO_DSO: KYIV.dso })).catch(() => null);
   if (!probe) return say(env, g.id, `Групи ${esc(group)} немає в графіку YASNO для Києва. Перевір на yasno.ua.`);
