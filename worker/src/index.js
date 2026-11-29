@@ -30,6 +30,9 @@ const INVERTER_W = 6000, BYPASS_W = 8000, NEAR_LIMIT = 0.85, PEAK_COOLDOWN_S = 1
 const DEFAULT_SELF_USE_W = 35;          // inverter's own draw off-grid until the workflow measures it
 const HOT_C = 65, HOT_OK_C = 55;        // inverter heatsink
 const NOT_CHARGING_MIN = 60;            // grid back this long and the battery still isn't charging
+// After 100 % the BMS stops charging (limit 0 A) until the cells' voltage drops to ~53 V, whatever its
+// SOC counter drifts to (seen 95–98 %). At or above this the battery is really full: not a fault.
+const FULL_REST_V = 54.0;
 // Planned outage schedule (YASNO / DTEK Kyiv). The group is a secret: YASNO_GROUP, e.g. "12.1".
 const YASNO_URL = "https://app.yasno.ua/api/blackout-service/public/shutdowns";
 const SCHEDULE_REMIND_MIN = 30;
@@ -389,8 +392,10 @@ async function planDiff(env, start, end) {
 async function techAlerts(env, state, save, { gridOn, soc, updated, num }) {
   // 1) grid is back for an hour and the battery isn't taking charge
   const limitA = num("ChargeCurrentLimit");
+  const batV = num("BatteryVoltage");
+  const restingFull = limitA === 0 && batV !== null && batV >= FULL_REST_V;
   const onMin = state.since ? (updated - state.since) / 60 : 0;
-  if (gridOn && soc !== null && soc < 97 && onMin >= NOT_CHARGING_MIN && !state.chgFired &&
+  if (gridOn && soc !== null && soc < 97 && onMin >= NOT_CHARGING_MIN && !state.chgFired && !restingFull &&
       (limitA === 0 || (state.socOn !== null && state.socOn !== undefined && soc <= state.socOn))) {
     state.chgFired = true;
     await save();

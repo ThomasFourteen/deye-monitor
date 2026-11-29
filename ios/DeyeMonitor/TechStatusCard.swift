@@ -88,9 +88,13 @@ struct TechStatusCard: View {
         if let b = live.battery {
             if let limit = b.chargeLimitA {
                 let blocked = limit <= 0
-                let needsCharge = gridOn && (live.soc ?? 100) < 98
+                // after 100 % the BMS pauses charging until the voltage drops to ~53 V: full, not a fault
+                let restingFull = (b.voltage ?? 0) >= 54
+                let needsCharge = gridOn && (live.soc ?? 100) < 98 && !restingFull
                 r.append(Row(title: "Батарея дозволяє заряд", value: blocked ? "ні · 0 А" : "так · до \(Int(limit)) А",
-                             note: blocked ? (needsCharge ? "BMS заблокувала заряд, хоча батарея не повна" : "BMS тимчасово не приймає заряд")
+                             note: blocked ? (needsCharge ? "BMS заблокувала заряд, хоча батарея не повна"
+                                              : restingFull ? "батарея фактично повна — BMS відновить заряд, коли напруга впаде до ~53 В"
+                                              : "BMS тимчасово не приймає заряд")
                                            : "BMS не обмежує заряд",
                              level: blocked ? (needsCharge ? .warn : .idle) : .ok))
             }

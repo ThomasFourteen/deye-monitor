@@ -365,9 +365,12 @@ function tech(L) {
   }
   const b = L.battery || {};
   if (b.chargeLimitA !== null && b.chargeLimitA !== undefined) {
-    const blocked = b.chargeLimitA <= 0, needs = on && (L.soc ?? 100) < 98;
+    const full = (b.voltage || 0) >= 54;  // after 100 % the BMS pauses charging until ~53 V
+    const blocked = b.chargeLimitA <= 0, needs = on && (L.soc ?? 100) < 98 && !full;
     add("Батарея дозволяє заряд", blocked ? "ні · 0 А" : `так · до ${Math.round(b.chargeLimitA)} А`,
-        blocked ? (needs ? "BMS заблокувала заряд, хоча батарея не повна" : "BMS тимчасово не приймає заряд") : "BMS не обмежує заряд",
+        blocked ? (needs ? "BMS заблокувала заряд, хоча батарея не повна"
+                  : full ? "батарея фактично повна — BMS відновить заряд, коли напруга впаде до ~53 В"
+                  : "BMS тимчасово не приймає заряд") : "BMS не обмежує заряд",
         blocked ? (needs ? "warn" : "idle") : "ok");
   }
   if (b.voltage !== null && b.voltage !== undefined) {

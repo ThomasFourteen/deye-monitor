@@ -18,7 +18,8 @@ globalThis.fetch = async (url, init = {}) => {
     dataList: [{ key: "GridVoltageL1L2", value: String(deyeNow.v) }, { key: "SOC", value: String(deyeNow.soc) },
                { key: "Temperature- Battery", value: String(deyeNow.temp) }, { key: "BatteryPower", value: String(deyeNow.bp) },
                { key: "TotalConsumptionPower", value: String(deyeNow.load ?? 300) },
-               ...[["ChargeCurrentLimit", deyeNow.lim], ["DC Temperature", deyeNow.dc], ["TotalGridPower", deyeNow.gp]]
+               ...[["ChargeCurrentLimit", deyeNow.lim], ["DC Temperature", deyeNow.dc], ["TotalGridPower", deyeNow.gp],
+                   ["BatteryVoltage", deyeNow.bv]]
                  .filter(([, v]) => v !== undefined).map(([key, v]) => ({ key, value: String(v) }))] }] });
   if (url.includes("app.yasno.ua")) return json(yasno);
   if (url.includes("auth-global.api.smartthings.com")) {
@@ -197,6 +198,10 @@ assert.match(last(/Світло дали/), /Світло дали[\s\S]*Вит�
 // grid back, BMS says 0 A: nothing for the first hour, then one alert
 await at(T0 + 5 * 3600 + 1800, { v: 231, soc: 96, lim: 0 });
 assert.ok(!sent.at(-1).includes("не заряджається"));
+// ...but not while the cells rest full (55 V): the BMS just waits for ~53 V after a 100 % charge
+await at(T0 + 6 * 3600 + 60, { v: 231, soc: 96, lim: 0, bv: 55 });
+assert.equal(sent.filter((m) => m.includes("не заряджається")).length, 0);
+deyeNow.bv = undefined;
 await at(T0 + 6 * 3600 + 120, { v: 231, soc: 96, lim: 0 });
 assert.match(sent.at(-1), /а батарея не заряджається[\s\S]*ліміт струму 0 А/);
 await at(T0 + 6 * 3600 + 180, { v: 231, soc: 96, lim: 0 });
