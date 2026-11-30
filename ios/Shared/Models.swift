@@ -227,6 +227,9 @@ struct DayRow: Decodable, Identifiable {
     let loadKwh: Double?
     let importKwh: Double?
     let hasData: Bool?
+    let outages: Int?
+    let longestMin: Double?
+    let socMin: Double?
     var id: String { date }
     var day: Date { Fmt.isoDay.date(from: date) ?? .now }
 }
@@ -289,6 +292,7 @@ struct Stats: Decodable {
     let series7: [SeriesPoint]?
     let heatmap28: [[Double]]?
     let daily30: [DayRow]?
+    let daily: [DayRow]?
     let week: WeekStats?
     let battery: BatteryStats?
     let energy30: EnergyStats?
