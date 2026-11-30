@@ -37,6 +37,9 @@ def heatmap(outages, start: float, end: float, tz: str) -> List[List[float]]:
             for w in range(7)]
 
 
+DAILY_DAYS = 100
+
+
 def daily(db: Storage, outages, now: float, tz: str, tariff: float, n_days: int = 30) -> List[dict]:
     zone = ZoneInfo(tz)
     today = datetime.fromtimestamp(now, zone).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -47,10 +50,16 @@ def daily(db: Storage, outages, now: float, tz: str, tariff: float, n_days: int 
         pts = db.points_between(s, e)
         off = sum(b - a for a, b in A.clip(outages, s, e))
         en = A.energy_stats(pts, tariff, tz) if pts else None
+        started = [(a, b if b is not None else now) for a, b in outages if s <= a < e]
+        socs = [p["soc"] for p in pts if p.get("soc") is not None]
         rows.append({"date": d0.strftime("%Y-%m-%d"), "off_min": round(off / 60),
                      "load_kwh": _r(en.load_kwh, 2) if en else None,
                      "import_kwh": _r(en.import_kwh, 2) if en else None,
-                     "has_data": len(pts) > 30})
+                     "has_data": len(pts) > 30,
+                     # outages that began this day (a night outage counts once, on the day it started)
+                     "outages": len(started),
+                     "longest_min": round(max((b - a for a, b in started), default=0) / 60),
+                     "soc_min": _r(min(socs), 0) if socs else None})
     return rows
 
 
@@ -69,6 +78,7 @@ def build_data(db: Storage, cfg, now: float) -> dict:
     """Everything the dashboard draws, compact enough for one KV value (< 200 KB)."""
     tz = cfg.tz
     outs60 = db.outages_between(now - 60 * DAY, now)
+    days = daily(db, db.outages_between(now - DAILY_DAYS * DAY - DAY, now), now, tz, cfg.tariff_uah, DAILY_DAYS)
     unsure = {round(s) for s, _ in db.uncertain_outages_between(now - 60 * DAY, now)}
     week = A.outage_stats(outs60, now - 7 * DAY, now, tz)
     prev = A.outage_stats(outs60, now - 14 * DAY, now - 7 * DAY, tz)
@@ -99,7 +109,8 @@ def build_data(db: Storage, cfg, now: float) -> dict:
                     for s, e in outs60],
         "series7": series,
         "heatmap28": heatmap(outs60, now - 28 * DAY, now, tz),
-        "daily30": daily(db, outs60, now, tz, cfg.tariff_uah),
+        "daily30": days[-30:],
+        "daily": days,  # the app's day / week / month statistics
         "week": {"count": week.count, "off_h": _r(week.off_seconds / 3600), "longest_h": _r(week.longest / 3600),
                  "avg_h": _r(week.average / 3600), "share": _r(week.off_share * 100),
                  "prev_count": prev.count if prev_cov >= 0.6 else None,
