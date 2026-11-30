@@ -104,7 +104,7 @@ struct PowerWidgetView: View {
         switch family {
         case .accessoryInline:
             if let on = plannedOn {
-                Text("🔌 до \(Fmt.time(on)) · ") + Text(timerInterval: entry.date...on, countsDown: true)
+                Text("🔌 до \(Fmt.time(on)) · ") + Text(on, style: .relative)
             } else if let off = plannedOff {
                 Text("💡 відкл. \(Fmt.until(off, now: entry.date))")
             } else if let since {
@@ -124,10 +124,10 @@ struct PowerWidgetView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Label(state.title, systemImage: state.symbol).font(.headline).widgetAccentable()
                 if let on = plannedOn {
-                    Text(timerInterval: entry.date...on, countsDown: true)
+                    Text(on, style: .relative)
                         .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
                 } else if let since {
-                    Text(timerInterval: since...Date.distantFuture, countsDown: false)
+                    Text(since, style: .relative)
                         .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
                 }
                 Text([plannedLine, "\(live?.soc.map { "\(Int($0))%" } ?? "—")"].compactMap { $0 }.joined(separator: " · "))
@@ -208,18 +208,18 @@ struct PowerWidgetView: View {
             }
             .lineLimit(1).minimumScaleFactor(0.8)
             if let on = plannedOn {
-                Text(timerInterval: entry.date...on, countsDown: true)
+                Text(on, style: .relative)
                     .font(.system(size: 30, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1).minimumScaleFactor(0.6)
                 Text("увімкнуть о \(Fmt.time(on))").font(.caption2.weight(.semibold))
                 if family != .systemSmall, let since {
                     (Text(family == .systemLarge ? "вимкнули о \(Fmt.time(since)) · " : "з \(Fmt.time(since)) · ")
-                     + Text(timerInterval: since...Date.distantFuture, countsDown: false))
+                     + Text(since, style: .relative))
                         .font(.caption2).foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
                 }
             } else if let since {
-                Text(timerInterval: since...Date.distantFuture, countsDown: false)
+                Text(since, style: .relative)
                     .font(.system(size: 30, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1).minimumScaleFactor(0.6)

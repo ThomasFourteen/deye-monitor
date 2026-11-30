@@ -30,13 +30,13 @@ struct OutageLiveActivity: Widget {
                         Text("не було \(Fmt.duration(r.timeIntervalSince(s.since)))").font(.title3.weight(.semibold))
                     } else if let end = s.plannedEnd, end > .now {
                         VStack(spacing: 0) {
-                            Text(timerInterval: Date.now...end, countsDown: true)
+                            Text(end, style: .relative)
                                 .font(.system(size: 34, weight: .semibold, design: .rounded)).monospacedDigit()
                                 .multilineTextAlignment(.center)
                             Text("увімкнуть о \(Fmt.time(end))").font(.caption2).foregroundStyle(.secondary)
                         }
                     } else {
-                        Text(timerInterval: s.since...Date.distantFuture, countsDown: false)
+                        Text(s.since, style: .relative)
                             .font(.system(size: 34, weight: .semibold, design: .rounded)).monospacedDigit()
                             .multilineTextAlignment(.center)
                     }
@@ -61,10 +61,10 @@ struct OutageLiveActivity: Widget {
                 if restored {
                     Text("є").foregroundStyle(green)
                 } else if let end = s.plannedEnd, end > .now {
-                    Text(timerInterval: Date.now...end, countsDown: true)
+                    Text(end, style: .relative)
                         .monospacedDigit().frame(maxWidth: 56).foregroundStyle(red)
                 } else {
-                    Text(timerInterval: s.since...Date.distantFuture, countsDown: false)
+                    Text(s.since, style: .relative)
                         .monospacedDigit().frame(maxWidth: 56).foregroundStyle(red)
                 }
             } minimal: {
@@ -94,7 +94,7 @@ private struct LockScreenOutage: View {
                     .font(.system(size: 28, weight: .semibold, design: .rounded))
             } else if let end = state.plannedEnd, end > .now {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(timerInterval: Date.now...end, countsDown: true)
+                    Text(end, style: .relative)
                         .font(.system(size: 40, weight: .semibold, design: .rounded)).monospacedDigit()
                     Spacer()
                     VStack(alignment: .trailing, spacing: 1) {
@@ -109,7 +109,7 @@ private struct LockScreenOutage: View {
                 }
             } else {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(timerInterval: state.since...Date.distantFuture, countsDown: false)
+                    Text(state.since, style: .relative)
                         .font(.system(size: 40, weight: .semibold, design: .rounded)).monospacedDigit()
                     Spacer()
                     Text("з \(Fmt.time(state.since))").font(.caption).foregroundStyle(.secondary)

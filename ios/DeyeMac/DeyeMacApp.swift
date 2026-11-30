@@ -85,12 +85,12 @@ private struct MacPanel: View {
                 }
             }
             if state == .off, let end = store.response?.schedule?.plannedEnd(since: live?.sinceDate), end > .now {
-                Text(timerInterval: Date.now...end, countsDown: true)
+                Text(end, style: .relative)
                     .font(.display(40)).monospacedDigit()
                 Text("за графіком увімкнуть о \(Fmt.time(end))" + (live?.sinceDate.map { " · вимкнули о \(Fmt.time($0))" } ?? ""))
                     .font(.caption).foregroundStyle(.secondary)
             } else if let since = live?.sinceDate, state != .unknown {
-                Text(timerInterval: since...Date.distantFuture, countsDown: false)
+                Text(since, style: .relative)
                     .font(.display(40)).monospacedDigit()
                 Text("\(state == .on ? "з" : "вимкнули о") \(Fmt.time(since))"
                      + (live?.voltage.map { state == .on ? " · \(Int($0)) В" : "" } ?? ""))

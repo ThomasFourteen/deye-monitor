@@ -87,12 +87,12 @@ struct WatchComplicationView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Label(state.title, systemImage: state.symbol).font(.headline).foregroundStyle(state.accent)
                 if let on = plannedOn {
-                    Text(timerInterval: entry.date...on, countsDown: true)
+                    Text(on, style: .relative)
                         .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
                     Text("увімкнуть о \(Fmt.time(on)) · \(soc.map { "\(Int($0))%" } ?? "—")").font(.caption)
                 } else {
                     if let since {
-                        Text(timerInterval: since...Date.distantFuture, countsDown: false)
+                        Text(since, style: .relative)
                             .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
                     }
                     Text([plannedOff.map { "відкл. о \(Fmt.time($0))" }, "батарея \(soc.map { "\(Int($0))%" } ?? "—")"]

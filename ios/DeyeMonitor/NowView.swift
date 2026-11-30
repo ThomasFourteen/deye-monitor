@@ -88,21 +88,21 @@ private struct Hero: View {
             }
             if state == .off, let end = schedule?.plannedEnd(since: since), end > .now {
                 // planned outage: count down to the scheduled switch-on
-                Text(timerInterval: Date.now...end, countsDown: true, showsHours: true)
+                Text(end, style: .relative)
                     .font(.display(64, .semibold))
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 Text("за графіком увімкнуть о \(Fmt.time(end))").font(.headline)
                 if let since {
-                    (Text("вимкнули о \(Fmt.time(since)) · без світла ") + Text(timerInterval: since...Date.distantFuture, countsDown: false))
+                    (Text("вимкнули о \(Fmt.time(since)) · без світла ") + Text(since, style: .relative))
                         .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
                 }
             } else if state == .unknown, let u = live.updatedDate {
                 Text("останні дані о \(Fmt.time(u))").font(.display(40)).monospacedDigit()
                 Text("Схоже, у квартирі немає світла й інтернету").font(.subheadline).foregroundStyle(.secondary)
             } else if let since {
-                Text(timerInterval: since...Date.distantFuture, countsDown: false, showsHours: true)
+                Text(since, style: .relative)
                     .font(.display(64, .semibold))
                     .monospacedDigit()
                     .foregroundStyle(.primary)

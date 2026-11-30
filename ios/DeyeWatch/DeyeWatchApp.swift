@@ -37,7 +37,7 @@ struct WatchStatusView: View {
                     .font(.headline)
                     .foregroundStyle(state.accent)
                 if let since = store.live?.sinceDate, state != .unknown {
-                    Text(timerInterval: since...Date.distantFuture, countsDown: false)
+                    Text(since, style: .relative)
                         .font(.system(size: 34, weight: .semibold, design: .rounded))
                         .monospacedDigit()
                         .lineLimit(1).minimumScaleFactor(0.6)
