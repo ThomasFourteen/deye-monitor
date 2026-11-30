@@ -257,7 +257,7 @@ private struct TimelineCanvas: View, Animatable {
                 var line = Path(); line.move(to: CGPoint(x: px, y: top)); line.addLine(to: CGPoint(x: px, y: bottom))
                 ctx.stroke(line, with: .color(.primary.opacity(midnight ? 0.35 : 0.1)), lineWidth: midnight ? 1.2 : 1)
                 if px > 16 && px < w - 16 {  // a half-cut label reads as a different time
-                    ctx.draw(Text(Fmt.time(t)).font(.caption2).monospacedDigit().foregroundStyle(.tertiary),
+                    ctx.draw(Text(Fmt.time(t)).font(.caption2).monospacedDigit().foregroundStyle(.secondary),
                              at: CGPoint(x: px, y: bottom + 11), anchor: .center)
                 }
                 t = t.addingTimeInterval(step)

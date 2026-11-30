@@ -296,11 +296,8 @@ struct StatsCard: View {
             }
             if let avg {
                 RuleMark(y: .value("Середнє", avg))
-                    .foregroundStyle(.secondary.opacity(0.6))
+                    .foregroundStyle(Color.primary.opacity(0.35))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                    .annotation(position: .top, alignment: .leading, spacing: 2) {
-                        Text("сер. \(format(avg, metric, perBar: true).0)").font(.caption2).foregroundStyle(.secondary)
-                    }
             }
         }
         .chartYScale(domain: 0...yMax * 1.05)
@@ -347,6 +344,16 @@ struct StatsCard: View {
             }
         }
         .frame(height: 170)
+        .overlay(alignment: .topLeading) {
+            if let avg {
+                Label("сер. \(format(avg, metric, perBar: true).0) \(format(avg, metric, perBar: true).1) за день", systemImage: "line.horizontal.3")
+                    .labelStyle(.titleOnly)
+                    .font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(.background.opacity(0.6), in: Capsule())
+                    .offset(y: -6)
+            }
+        }
         .overlay {
             if scale == .day, let s = dayStatus {
                 Text(s).font(.footnote).foregroundStyle(.secondary)

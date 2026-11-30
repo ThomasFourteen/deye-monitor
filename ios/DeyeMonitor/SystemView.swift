@@ -105,7 +105,7 @@ struct SystemView: View {
             }
             if let e = store.error { Text(e).foregroundStyle(Theme.critical) }
         }
-        .font(.caption).foregroundStyle(.tertiary)
+        .font(.caption).foregroundStyle(.secondary)
         .frame(maxWidth: .infinity)
         .padding(.top, 6)
     }

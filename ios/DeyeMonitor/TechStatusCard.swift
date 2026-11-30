@@ -148,7 +148,7 @@ struct TechStatusCard: View {
             }
             if let u = live.updatedDate {
                 Text("дані інвертора о \(Fmt.time(u)) · Deye оновлює їх \(Fmt.every(live.sampleS))")
-                    .font(.caption2).foregroundStyle(.tertiary)
+                    .font(.caption2).foregroundStyle(.secondary)
             }
         }
         .glassCard()

@@ -278,7 +278,7 @@ struct BatteryDetailView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.caption).foregroundStyle(.secondary)
             Text(value).font(.display(22)).monospacedDigit()
-            Text(note).font(.caption2).foregroundStyle(.tertiary)
+            Text(note).font(.caption2).foregroundStyle(.secondary)
         }
     }
 

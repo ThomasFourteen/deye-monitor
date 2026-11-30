@@ -5,6 +5,7 @@ import WidgetKit
 struct DeyeWidgetsBundle: WidgetBundle {
     var body: some Widget {
         PowerWidget()
+        ScheduleWidget()
         OutageLiveActivity()
         if #available(iOS 18.0, *) {
             PowerControl()
@@ -357,29 +358,6 @@ struct PowerWidgetView: View {
                 }
             }
             .frame(height: 10)
-        }
-    }
-
-    private var today: some View {
-        let cal = Fmt.kyivCalendar
-        let now = entry.date, dayStart = cal.startOfDay(for: now)
-        return VStack(alignment: .leading, spacing: 4) {
-            Text("сьогодні").font(.caption2).foregroundStyle(.secondary)
-            GeometryReader { geo in
-                let w = geo.size.width
-                let x = { (d: Date) in CGFloat(d.timeIntervalSince(dayStart) / 86400) * w }
-                ZStack(alignment: .leading) {
-                    Capsule().fill(.primary.opacity(0.08))
-                    Capsule().fill(Theme.good.opacity(0.4)).frame(width: max(4, x(now)))
-                    ForEach(entry.outagesToday) { o in
-                        let s = max(o.startDate, dayStart), e = min(o.endDate ?? now, now)
-                        if e > s {
-                            Capsule().fill(Theme.critical).frame(width: max(3, x(e) - x(s))).offset(x: x(s))
-                        }
-                    }
-                }
-            }
-            .frame(height: 6)
         }
     }
 }

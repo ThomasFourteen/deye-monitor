@@ -126,6 +126,17 @@ footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-t
 button.refresh { background: none; border: 0; color: var(--series-1); font: inherit; padding: 6px; cursor: pointer; }
 .err { padding: 40px 20px; text-align: center; }
 .skeleton { height: 120px; border-radius: 18px; background: var(--card); margin-bottom: 12px; opacity: .6; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-1); border: 1px solid var(--line);
+  border-radius: 10px; padding: 2px; margin-bottom: 10px; }
+.seg button { border: 0; background: none; font: inherit; font-size: 14px; padding: 6px; border-radius: 8px; color: var(--text-primary); cursor: pointer; }
+.seg button.sel { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+.pnav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.pnav b { font-size: 16px; color: var(--series-1); }
+.pnav button { border: 0; background: none; font-size: 22px; color: var(--series-1); padding: 0 10px; cursor: pointer; }
+.pnav button:disabled { opacity: .25; }
+.tile.pick { cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.tile.pick.sel { border-color: var(--series-1); background: color-mix(in srgb, var(--series-1) 10%, var(--surface-1)); }
+.tile.pick.sel .k { color: var(--series-1); font-weight: 600; }
 details summary { cursor: pointer; font-size: 13px; color: var(--series-1); margin-top: 10px; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
 td, th { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--line); }
@@ -205,10 +216,10 @@ function render() {
   const { live, data } = state;
   const S = state.schedule;
   const parts = [hero(live, data, S), outageMode(live), S ? scheduleCard(S, live, data) : today(data, live),
-                 batteryAndFlow(live), tech(live), tiles(data), week(data), peaks(data),
-                 heat(data), daily(data), outageList(data), extra(data), footer(live)];
+                 batteryAndFlow(live), tech(live), stats(data), outageList(data), week(data), peaks(data),
+                 heat(data), extra(data), footer(live)];
   document.getElementById("app").innerHTML = parts.filter(Boolean).join("");
-  bindHovers();
+  bindHovers(); bindStats();
 }
 
 // ---------- schedule helpers (YASNO slots are minutes from local midnight; date carries the offset)
@@ -466,20 +477,6 @@ function batteryAndFlow(L) {
   return `<div class="row">${ring}${flow}</div>`;
 }
 
-function tiles(D) {
-  if (!D) return "";
-  const w = D.week, b = D.battery, e = D.energy30, g = D.grid30;
-  const delta = w.prev_off_h === null || w.prev_off_h === undefined ? "" :
-    (() => { const d = w.off_h - w.prev_off_h; return `${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${n1(Math.abs(d))} год до мин. тижня`; })();
-  const tile = (k, v, d) => `<div class="tile"><div class="k">${k}</div><div class="v num">${v}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
-  return `<section class="card"><h2>Останні 7 днів</h2><div class="tiles">
-    ${tile("Без світла", `${n1(w.off_h)} <small>год</small>`, delta || `${n1(w.share)}% часу`)}
-    ${tile("Відключень", w.count, w.count ? `найдовше ${n1(w.longest_h)} год` : "жодного 🎉")}
-    ${tile("Батарея", b.health ? `${b.health}%` : `${n1(b.cycles_total)} цикл.`, b.health ? `ємність ${n1(b.capacity_kwh)} кВт·год` : "ємність ще оцінюється")}
-    ${tile("Енергія, 30 днів", `${n1(e.import_kwh)} <small>кВт·год</small>`, `≈ ${Math.round(e.cost_uah || 0)} ₴ з мережі`)}
-  </div></section>`;
-}
-
 function today(D, L) {
   if (!D) return "";
   const now = L && L.now ? L.now : Date.now() / 1000;
@@ -564,24 +561,184 @@ function heat(D) {
     <div class="legend"><span>0%</span><span style="display:flex;gap:2px;align-items:center">${scale}</span><span>100% днів</span></div></section>`;
 }
 
-function daily(D) {
-  if (!D || !D.daily30) return "";
-  const rows = D.daily30, W = 320, H = 110, padB = 16, bw = W / rows.length;
-  const max = Math.max(60, ...rows.map((r) => r.off_min));
-  const bars = rows.map((r, i) => {
-    const h = r.off_min ? Math.max(3, (r.off_min / max) * (H - padB - 4)) : 0;
-    const x = i * bw + 1, date = new Date(r.date + "T12:00:00");
-    const label = date.toLocaleDateString("uk-UA", { day: "numeric", month: "short" });
-    const tipText = r.has_data ? `${label}<br>без світла ${r.off_min ? dur(r.off_min * 60) : "0"}${r.load_kwh !== null ? `<br>спожито ${n1(r.load_kwh)} кВт·год` : ""}` : `${label}<br>немає даних`;
-    const base = `<rect class="hov" x="${x}" y="0" width="${bw - 2}" height="${H - padB}" fill="transparent" data-tip="${tipText}"/>`;
-    if (!r.has_data) return base + `<rect x="${x}" y="${H - padB - 4}" width="${bw - 2}" height="4" rx="2" fill="var(--nodata)"/>`;
-    return base + (h ? `<rect x="${x}" y="${H - padB - h}" width="${bw - 2}" height="${h}" rx="3" fill="var(--series-1)" pointer-events="none"/>` : "");
+// ---------- statistics: a day, a week or a month (switch, ‹ ›, swipe; double-tap a bar → that day)
+const ST = { scale: "week", anchor: null, metric: "off", days: {}, loading: new Set() };
+const isoAdd = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const isoDow = (iso) => (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7;
+function periodOf(scale, iso) {
+  if (scale === "day") return [iso, isoAdd(iso, 1)];
+  if (scale === "week") { const s = isoAdd(iso, -isoDow(iso)); return [s, isoAdd(s, 7)]; }
+  const s = iso.slice(0, 8) + "01", d = new Date(s + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + 1);
+  return [s, d.toISOString().slice(0, 10)];
+}
+function stepPeriod(scale, iso, n) {
+  if (scale === "day") return isoAdd(iso, n);
+  if (scale === "week") return isoAdd(iso, 7 * n);
+  const d = new Date(iso.slice(0, 8) + "01T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10);
+}
+const MET = { off: ["Без світла", "год"], load: ["Спожито", "кВт·год"], grid: ["З мережі", "кВт·год"], battery: ["Батарея", "% мін."] };
+const PREV = { day: "вчора", week: "мин. тижня", month: "мин. місяця" };
+function rowValue(r, m) {
+  if (!r || !r.has_data) return null;
+  return m === "off" ? (r.off_min || 0) / 60 : m === "load" ? r.load_kwh : m === "grid" ? r.import_kwh : r.soc_min;
+}
+function sumPeriod(rows, [a, b], limit) {
+  const end = limit ? isoAdd(a, limit) < b ? isoAdd(a, limit) : b : b;
+  const t = { days: 0, off: 0, outages: 0, longest: 0, load: null, grid: null, battery: null };
+  for (const r of rows) {
+    if (r.date < a || r.date >= end || !r.has_data) continue;
+    t.days++; t.off += (r.off_min || 0) / 60; t.outages += r.outages || 0; t.longest = Math.max(t.longest, (r.longest_min || 0) / 60);
+    if (r.load_kwh != null) t.load = (t.load || 0) + r.load_kwh;
+    if (r.import_kwh != null) t.grid = (t.grid || 0) + r.import_kwh;
+    if (r.soc_min != null) t.battery = Math.min(t.battery ?? 100, r.soc_min);
+  }
+  if (!t.days) t.off = null;
+  return t;
+}
+const fmtVal = (v, m, perHour) => v == null ? "—" : m === "battery" ? Math.round(v) : m === "off" && perHour ? Math.round(v * 60) : n1(v);
+
+function hourValues(day, m, t0) {
+  const vals = Array(24).fill(null), now = Date.now() / 1000;
+  if (m === "off") {
+    for (let h = 0; h < 24; h++) {
+      const hs = t0 + h * 3600, he = Math.min(hs + 3600, now);
+      if (hs >= now) continue;
+      vals[h] = day.outages.reduce((a, [s, e]) => a + Math.max(0, Math.min(e, he) - Math.max(s, hs)), 0) / 3600;
+    }
+  } else if (m === "battery") {
+    for (const p of day.points) { const h = Math.floor((p[0] - t0) / 3600); if (h >= 0 && h < 24 && p[4] != null) vals[h] = Math.min(vals[h] ?? 100, p[4]); }
+  } else {
+    const k = m === "load" ? 3 : 2;
+    for (let i = 0; i + 1 < day.points.length; i++) {
+      const p = day.points[i], h = Math.floor((p[0] - t0) / 3600), w = p[k];
+      if (h < 0 || h > 23 || w == null) continue;
+      vals[h] = (vals[h] || 0) + Math.max(m === "grid" ? 0 : -Infinity, w) * Math.min(day.points[i + 1][0] - p[0], 600) / 3.6e6;
+    }
+  }
+  return vals;
+}
+
+function stats(D) {
+  if (!D) return "";
+  const rows = D.daily || D.daily30 || [];
+  if (!rows.length) return "";
+  const todayIso = localParts(Date.now() / 1000).date;
+  const first = (rows.find((r) => r.has_data) || rows[0]).date;
+  if (!ST.anchor) ST.anchor = todayIso;
+  const [a, b] = periodOf(ST.scale, ST.anchor);
+  const canPrev = periodOf(ST.scale, stepPeriod(ST.scale, ST.anchor, -1))[1] > first;
+  const canNext = stepPeriod(ST.scale, ST.anchor, 1) <= todayIso && periodOf(ST.scale, stepPeriod(ST.scale, ST.anchor, 1))[0] <= todayIso;
+  const running = a <= todayIso && todayIso < b;
+  const elapsed = running ? Math.round((Date.parse(todayIso) - Date.parse(a)) / 864e5) + 1 : null;
+  const cur = sumPeriod(rows, [a, b]);
+  let prev = ST.scale === "day" && running ? null : sumPeriod(rows, periodOf(ST.scale, stepPeriod(ST.scale, ST.anchor, -1)), elapsed);
+  if (prev && prev.days < 0.8 * cur.days) prev = null;
+
+  const title = (() => {
+    const o = (iso, opt) => new Date(iso + "T12:00:00Z").toLocaleDateString("uk-UA", { timeZone: "UTC", ...opt });
+    if (ST.scale === "day") return a === todayIso ? "Сьогодні" : a === isoAdd(todayIso, -1) ? "Вчора" : o(a, { weekday: "long", day: "numeric", month: "long" });
+    if (ST.scale === "week") { const l = isoAdd(b, -1); return `${o(a, a.slice(5, 7) === l.slice(5, 7) ? { day: "numeric" } : { day: "numeric", month: "short" })} – ${o(l, { day: "numeric", month: "short" })}`; }
+    const s = o(a, { month: "long", year: "numeric" }); return s.charAt(0).toUpperCase() + s.slice(1).replace(" р.", "");
+  })();
+  const delta = (m) => {
+    if (!prev || cur[m] == null || prev[m] == null) return "";
+    const d = cur[m] - prev[m];
+    if (Math.abs(d) < (m === "battery" ? 1 : 0.05)) return `як ${PREV[ST.scale]}`;
+    return `${d > 0 ? "▲" : "▼"} ${fmtVal(Math.abs(d), m)} ${m === "battery" ? "п.п." : MET[m][1]} до ${PREV[ST.scale]}`;
+  };
+  const tiles = Object.keys(MET).map((m) => {
+    const sub = m === "off" ? (cur.days ? (cur.outages ? `${cur.outages} відкл. · макс. ${n1(cur.longest)} год` : "без відключень") : "немає даних") : "";
+    return `<button class="tile pick ${ST.metric === m ? "sel" : ""}" data-metric="${m}"><div class="k">${MET[m][0]}</div>
+      <div class="v num">${fmtVal(cur[m], m)} <small>${cur[m] == null ? "" : MET[m][1]}</small></div>
+      <div class="d">${[sub, delta(m)].filter(Boolean).join("<br>") || "&nbsp;"}</div></button>`;
   }).join("");
-  const xl = [0, 10, 20, rows.length - 1].map((i) => `<text class="axis" x="${i * bw + bw / 2}" y="${H}" text-anchor="middle">${new Date(rows[i].date + "T12:00:00").toLocaleDateString("uk-UA", { day: "numeric", month: "numeric" })}</text>`).join("");
-  return `<section class="card"><h2>Години без світла по днях · 30 днів</h2>
-    <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Години без світла по днях">
-      <line class="grid" x1="0" x2="${W}" y1="${H - padB}" y2="${H - padB}"/>${bars}${xl}</svg></div>
-    <div class="legend"><span><i style="background:var(--series-1)"></i>без світла</span><span><i style="background:var(--nodata)"></i>немає даних</span></div></section>`;
+
+  // bars
+  let bars = [], labels = [];
+  if (ST.scale === "day") {
+    const day = ST.days[a];
+    if (day === undefined && !ST.loading.has(a)) loadStatDay(a);
+    const t0 = day && day.start;
+    const vals = day ? hourValues(day, ST.metric, t0) : Array(24).fill(null);
+    bars = vals.map((v, h) => ({ v, key: h, tip: `${String(h).padStart(2, "0")}:00–${String(h + 1).padStart(2, "0")}:00<br><b>${fmtVal(v, ST.metric, true)} ${v == null ? "" : ST.metric === "off" ? "хв" : MET[ST.metric][1]}</b>` }));
+    labels = [0, 6, 12, 18].map((h) => [h, String(h).padStart(2, "0")]);
+  } else {
+    const byDate = Object.fromEntries(rows.map((r) => [r.date, r]));
+    for (let d = a, i = 0; d < b; d = isoAdd(d, 1), i++) {
+      const v = d <= todayIso ? rowValue(byDate[d], ST.metric) : null;
+      const lbl = new Date(d + "T12:00:00Z").toLocaleDateString("uk-UA", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
+      bars.push({ v, key: d, tip: `${lbl}<br><b>${fmtVal(v, ST.metric)} ${v == null ? "немає даних" : MET[ST.metric][1]}</b>` });
+      if (ST.scale === "week") labels.push([i, DAYS[i]]);
+      else if ((i % 7) === 0) labels.push([i, String(i + 1)]);
+    }
+  }
+  const W = 320, H = 140, padB = 18, n = bars.length, bw = W / n;
+  const known = bars.map((x) => x.v).filter((v) => v != null);
+  const max = ST.metric === "battery" ? 100 : Math.max(ST.scale === "day" && ST.metric === "off" ? 1 : 0.1, ...known);
+  const color = ST.metric === "off" ? "var(--critical)" : ST.metric === "battery" ? "var(--good)" : "var(--series-1)";
+  const svgBars = bars.map((x, i) => {
+    const h = x.v == null ? 3 : Math.max(3, (x.v / max) * (H - padB - 8));
+    const fill = x.v == null ? "var(--nodata)" : x.v === 0 ? "var(--track)" : color;
+    return `<rect class="hov" data-key="${x.key}" x="${i * bw}" y="0" width="${bw}" height="${H - padB}" fill="transparent" data-tip="${x.tip}"/>
+      <rect x="${i * bw + 1.5}" y="${H - padB - h}" width="${Math.max(2, bw - 3)}" height="${h}" rx="${n > 20 ? 2 : 4}" fill="${fill}" pointer-events="none"/>`;
+  }).join("");
+  const avg = ST.scale !== "day" && known.length ? known.reduce((p, q) => p + q, 0) / known.length : null;
+  const avgLine = avg == null ? "" : `<line x1="0" x2="${W}" y1="${(H - padB) * (1 - avg / max)}" y2="${(H - padB) * (1 - avg / max)}" stroke="var(--text-muted)" stroke-dasharray="3 3"/>
+    <text class="axis" x="${W}" y="${(H - padB) * (1 - avg / max) - 3}" text-anchor="end">сер. ${fmtVal(avg, ST.metric)}</text>`;
+  const xl = labels.map(([i, t]) => `<text class="axis" x="${(ST.scale === "day" ? i : i + 0.5) * bw}" y="${H - 2}" text-anchor="${ST.scale === "day" && i === 0 ? "start" : "middle"}">${t}</text>`).join("");
+  const loading = ST.scale === "day" && !ST.days[a] ? `<text class="axis" x="${W / 2}" y="${(H - padB) / 2}" text-anchor="middle">${ST.days[a] === null ? "Немає даних за цей день" : "Завантажую…"}</text>` : "";
+  const seg = ["day", "week", "month"].map((k, i) => `<button data-scale="${k}" class="${ST.scale === k ? "sel" : ""}">${["День", "Тиждень", "Місяць"][i]}</button>`).join("");
+  return `<section class="card" id="stats"><div class="seg">${seg}</div>
+    <div class="pnav"><button data-step="-1" ${canPrev ? "" : "disabled"} aria-label="Назад">‹</button><b>${esc(title)}</b>
+      <button data-step="1" ${canNext ? "" : "disabled"} aria-label="Вперед">›</button></div>
+    <div class="tiles">${tiles}</div>
+    <div class="chart" id="statchart" style="margin-top:12px;touch-action:pan-y"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Статистика">
+      <line class="grid" x1="0" x2="${W}" y1="${H - padB}" y2="${H - padB}"/>${svgBars}${avgLine}${xl}${loading}</svg></div>
+    <div class="muted" style="font-size:12px;margin-top:6px">${ST.scale === "day" ? "Торкнись години · гортай вбік — інший день" : "Торкнись стовпчика · двічі — відкрити день · гортай вбік — інший період"}</div></section>`;
+}
+
+async function loadStatDay(iso) {
+  ST.loading.add(iso);
+  if (state.guest || !tg || !tg.initData) { ST.days[iso] = null; ST.loading.delete(iso); return; }
+  try {
+    const r = await fetch(`/api/day?date=${iso}`, { headers: { "X-Telegram-Init-Data": tg.initData } });
+    ST.days[iso] = r.ok ? await r.json() : null;
+  } catch { ST.days[iso] = null; }
+  ST.loading.delete(iso);
+  if (ST.scale === "day" && ST.anchor && periodOf("day", ST.anchor)[0] === iso) redrawStats();
+}
+
+function redrawStats() {
+  const el = document.getElementById("stats");
+  if (!el) return;
+  el.outerHTML = stats(state.data);
+  bindStats(); bindHovers(document.getElementById("stats"));
+}
+
+function bindStats() {
+  const box = document.getElementById("stats");
+  if (!box) return;
+  const today = localParts(Date.now() / 1000).date;
+  box.querySelectorAll("[data-scale]").forEach((b) => b.onclick = () => { ST.scale = b.dataset.scale; if (ST.anchor > today) ST.anchor = today; redrawStats(); });
+  box.querySelectorAll("[data-metric]").forEach((b) => b.onclick = () => { ST.metric = b.dataset.metric; redrawStats(); });
+  box.querySelectorAll("[data-step]").forEach((b) => b.onclick = () => {
+    const next = stepPeriod(ST.scale, ST.anchor, Number(b.dataset.step));
+    ST.anchor = next > today ? today : next; redrawStats();
+  });
+  if (ST.scale !== "day") box.querySelectorAll("rect[data-key]").forEach((r) => r.ondblclick = () => {
+    if (r.dataset.key > today) return;
+    ST.scale = "day"; ST.anchor = r.dataset.key; hideTip(); redrawStats();
+  });
+  const chart = document.getElementById("statchart");
+  let x0 = null, y0 = null;
+  chart.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  chart.addEventListener("touchend", (e) => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    const btn = box.querySelector(`[data-step="${dx < 0 ? 1 : -1}"]`);
+    if (btn && !btn.disabled) btn.click();
+  });
 }
 
 function outageList(D) {
@@ -620,13 +777,13 @@ function footer(L) {
 }
 
 // ---------- hover layer
-function bindHovers() {
-  document.querySelectorAll("[data-tip]").forEach((el) => {
+function bindHovers(root = document) {
+  root.querySelectorAll("[data-tip]").forEach((el) => {
     const on = (e) => showTip(e, el.getAttribute("data-tip"));
     el.addEventListener("pointermove", on); el.addEventListener("pointerdown", on);
     el.addEventListener("pointerleave", hideTip);
   });
-  document.querySelectorAll("[data-line]").forEach((box) => {
+  root.querySelectorAll("[data-line]").forEach((box) => {
     const cfg = JSON.parse(box.getAttribute("data-line"));
     const svg = box.querySelector("svg"), hit = box.querySelector(".hit"), cross = box.querySelector(".cross"), dot = box.querySelector(".dotc");
     const rows = state.data.series7.filter((r) => r[cfg.idx] !== null);

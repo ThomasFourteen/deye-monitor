@@ -232,38 +232,6 @@ struct HeatmapCard: View, Equatable {
     }
 }
 
-struct DailyChart: View, Equatable {
-    let model: ChartModel
-    @State private var selected: Date?
-    static func == (a: DailyChart, b: DailyChart) -> Bool { a.model == b.model }
-
-    var body: some View {
-        ChartCard(title: "Години без світла", trailing: "30 днів") {
-            Chart {
-                ForEach(model.days, id: \.row.id) { r, day in
-                    BarMark(x: .value("День", day, unit: .day),
-                            y: .value("Години", r.hasData == true ? max((r.offMin ?? 0) / 60, 0.05) : 0.05))
-                        .foregroundStyle(r.hasData == true && (r.offMin ?? 0) > 0 ? Theme.series : Color.primary.opacity(0.1))
-                        .cornerRadius(3)
-                }
-                if let selected, let r = model.days.min(by: { abs($0.day.timeIntervalSince(selected)) < abs($1.day.timeIntervalSince(selected)) }) {
-                    RuleMark(x: .value("День", r.day, unit: .day)).foregroundStyle(.clear)
-                        .annotation(position: .top, overflowResolution: .init(x: .fit, y: .disabled)) {
-                            Tooltip(lines: [Fmt.dayMonth(r.day),
-                                            r.row.hasData == true ? "без світла \(Fmt.duration((r.row.offMin ?? 0) * 60))" : "немає даних"])
-                        }
-                }
-            }
-            .chartXSelection(value: $selected)
-            .chartXAxis { AxisMarks(values: .stride(by: .day, count: 7)) { _ in AxisValueLabel(format: .dateTime.day().month(.defaultDigits)).foregroundStyle(Color.secondary) } }
-            .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { _ in AxisValueLabel().foregroundStyle(Color.secondary) } }
-            .frame(height: 120)
-        }
-    }
-}
-
-// MARK: - Outages
-
 struct OutageList: View {
     let outages: [Outage]
 
