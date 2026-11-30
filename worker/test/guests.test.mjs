@@ -42,6 +42,7 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.includes("/sendMessage")) { sent.push({ chat: String(body.chat_id), text: body.text, kb: body.reply_markup }); return json({ ok: true }); }
   if (url.includes("/deleteMessage")) { deleted.push(body); return json({ ok: true }); }
   if (url.includes("/editMessageText")) { edits.push(body); return json({ ok: true }); }
+  if (url.includes("/getMe")) return json({ ok: true, result: { username: "svitlo_test_bot" } });
   if (url.includes("/answerCallbackQuery")) return json({ ok: true });
   if (url.includes("/dispatches")) return new Response(null, { status: 204 });
   throw new Error("unexpected " + url);
@@ -176,4 +177,18 @@ await say("11", "/start"); await press(OWNER, "g:ok:11");
 await say("11", "/stop");
 assert.match(last("11"), /відключено/);
 assert.equal(JSON.parse(kv.get("guests"))["11"], undefined);
+
+// 10) an invite link: the friend skips approval, the code works once
+await say(OWNER, "/invite");
+const link = to(OWNER).at(-1).text.match(/https:\/\/t\.me\/svitlo_test_bot\?start=inv_(\w+)/);
+assert.ok(link, "the forwardable message carries the link");
+await say("12", `/start inv_${link[1]}`);
+assert.match(last(OWNER), /прийшов за твоїм запрошенням/);
+assert.match(last("12"), /email/);
+assert.equal(JSON.parse(kv.get("guests"))["12"].status, "approved");
+await say("13", `/start inv_${link[1]}`);  // reused → falls back to the owner's approval
+assert.match(to("13").at(0).text, /вже використане/);
+assert.equal(JSON.parse(kv.get("guests"))["13"].status, "pending");
+await say("14", "/start inv_bogus!");
+assert.equal(JSON.parse(kv.get("guests"))["14"].status, "pending");
 console.log("guest tests passed");

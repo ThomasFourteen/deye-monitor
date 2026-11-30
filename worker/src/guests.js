@@ -121,12 +121,31 @@ export async function guestUpdate(msg, env) {
   const all = await loadGuests(env);
   let g = all[id];
 
+  const startArg = cmd === "start" ? (text.split(/\s+/)[1] || "") : "";
+  const f = msg.from || {};
+  const name = [f.first_name, f.last_name].filter(Boolean).join(" ") + (f.username ? ` (@${f.username})` : "");
+
+  // an invite link (t.me/<bot>?start=inv_<code>) lets a stranger in without waiting for approval
+  if (startArg.startsWith("inv_") && (!g || g.status === "pending")) {
+    if (!g && Object.values(all).filter((x) => x.status !== "denied").length >= MAX_GUESTS) {
+      return say(env, id, "Вибач, зараз немає вільних місць у цьому боті.");
+    }
+    if (await useInvite(env, startArg.slice(4))) {
+      g = all[id] = { ...(g || {}), id, name: name || id, status: "approved", step: "email",
+                      created: (g && g.created) || Math.floor(Date.now() / 1000), invited: true };
+      await saveGuests(env, all);
+      await say(env, env.TELEGRAM_CHAT_ID, `🎟 <b>${esc(g.name)}</b> прийшов за твоїм запрошенням і підключає свій Deye.`);
+      await say(env, id, "👋 Привіт! Цей бот стежить за інвертором Deye: чи є світло, заряд батареї, графік " +
+        "відключень YASNO, сповіщення в Telegram і дашборд.\n\nЗапрошення прийнято — підключимо твій Deye за 4 кроки.");
+      return askEmail(env, id);
+    }
+    if (!g) await say(env, id, "Це запрошення вже використане або застаріло — попрошу власника підтвердити вручну.");
+  }
+
   if (!g) {
     if (Object.values(all).filter((x) => x.status !== "denied").length >= MAX_GUESTS) {
       return say(env, id, "Вибач, зараз немає вільних місць у цьому боті.");
     }
-    const f = msg.from || {};
-    const name = [f.first_name, f.last_name].filter(Boolean).join(" ") + (f.username ? ` (@${f.username})` : "");
     g = all[id] = { id, name: name || id, status: "pending", created: Math.floor(Date.now() / 1000) };
     await saveGuests(env, all);
     await say(env, env.TELEGRAM_CHAT_ID, `👤 <b>${esc(g.name)}</b> хоче підключити свій Deye до бота.`,
@@ -333,11 +352,47 @@ export async function guestCallback(q, env) {
   await tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: note });
 }
 
+// ---------------------------------------------------------------- invites
+const INVITE_TTL_S = 7 * 86400;
+
+/** Consume a one-time invite code; true if it was valid. */
+async function useInvite(env, code) {
+  if (!/^[A-Za-z0-9]{6,32}$/.test(code)) return false;
+  const inv = await env.KV.get(`invite:${code}`, "json");
+  if (!inv || inv.exp < Date.now() / 1000) return false;
+  await env.KV.delete(`invite:${code}`);
+  return true;
+}
+
+async function botUsername(env) {
+  let u = await env.KV.get("bot_username");
+  if (!u) {
+    u = ((await tg(env, "getMe", {})).result || {}).username || "";
+    if (u) await env.KV.put("bot_username", u);
+  }
+  return u;
+}
+
+/** Owner: /invite — a one-time link a friend opens to connect their own Deye without approval. */
+export async function ownerInvite(env) {
+  const bytes = crypto.getRandomValues(new Uint8Array(9));
+  const code = [...bytes].map((b) => "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 56]).join("");
+  const exp = Math.floor(Date.now() / 1000) + INVITE_TTL_S;
+  await env.KV.put(`invite:${code}`, JSON.stringify({ exp }), { expirationTtl: INVITE_TTL_S });
+  const link = `https://t.me/${await botUsername(env)}?start=inv_${code}`;
+  await say(env, env.TELEGRAM_CHAT_ID, "🎟 <b>Запрошення</b> — одноразове, діє 7 днів. Перешли наступне повідомлення товаришу.\n" +
+    "Хто відкриє посилання, одразу почне підключати свій Deye, без твого підтвердження. Прибрати гостя — /guests.");
+  return say(env, env.TELEGRAM_CHAT_ID, "⚡️ Бот «Світло» для інвертора Deye: пише, коли зникає й зʼявляється світло, " +
+    "скільки лишилось батареї, показує графік відключень YASNO і дашборд у Telegram.\n\n" +
+    `Підключити свій Deye: ${link}\n\n` +
+    "Знадобляться email і пароль від застосунку Deye Cloud. Бот лише читає дані й нічого не змінює в інверторі.");
+}
+
 /** Owner: /guests — who is connected, with a button to remove each. */
 export async function ownerGuests(env) {
   const list = Object.values(await loadGuests(env)).filter((g) => g.status !== "denied");
   if (!list.length) {
-    return say(env, env.TELEGRAM_CHAT_ID, "Гостей поки немає. Хто напише боту /start, той надішле тобі запит на доступ.");
+    return say(env, env.TELEGRAM_CHAT_ID, "Гостей поки немає. Запросити товариша — /invite (або хай просто напише боту /start і ти підтвердиш).");
   }
   const label = { pending: "чекає підтвердження", approved: "підключається", active: "підключений" };
   const lines = list.map((g) => `• ${esc(g.name)} — ${label[g.status] || g.status}${g.group ? `, група ${esc(g.group)}` : ""}`);

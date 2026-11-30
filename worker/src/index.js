@@ -5,7 +5,7 @@
 //    from Deye Cloud; every 5 min it also starts the GitHub workflow (history, stats, reports).
 
 import APP_HTML from "./app.html";
-import { guestCallback, guestEnvFor, guestUpdate, guestsLiveCheck, ownerGuests } from "./guests.js";
+import { guestCallback, guestEnvFor, guestUpdate, guestsLiveCheck, ownerGuests, ownerInvite } from "./guests.js";
 
 const DEYE_URL = "https://eu1-developer.deyecloud.com";
 const GRID_MIN_V = 180;
@@ -154,6 +154,7 @@ async function handleUpdate(update, env) {
     return sendMessage(env, reply);
   }
   if (cmd === "guests") return ownerGuests(env);
+  if (cmd === "invite") return ownerInvite(env);
   if (cmd === "smartthings") {
     if (!env.ST_CLIENT_ID) return sendMessage(env, "SmartThings ще не налаштовано (немає ST_CLIENT_ID).");
     const state = crypto.randomUUID();
