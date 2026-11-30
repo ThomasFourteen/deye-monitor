@@ -685,14 +685,14 @@ async function handleCallback(q, env) {
 
 // ---------------------------------------------------------------- planned schedule (YASNO)
 /** Today's / tomorrow's planned outages for our group: {group, updatedOn, today, tomorrow}, each day
- *  {date, status, off: [[startMin, endMin], ...]} with adjacent slots merged. Cached 5 min at the edge. */
+ *  {date, status, off: [[startMin, endMin], ...]} with adjacent slots merged. Cached 2 min at the edge. */
 async function schedule(env) {
   if (!env.YASNO_GROUP) return null;
   const region = env.YASNO_REGION || "25", dso = env.YASNO_DSO || "902";
   const url = `${YASNO_URL}/regions/${region}/dsos/${dso}/planned-outages`;
   let groups = env.YASNO_MEMO && env.YASNO_MEMO.get(url);  // guests' cron run shares one download
   if (!groups) {
-    const resp = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } });
+    const resp = await fetch(url, { cf: { cacheTtl: 120, cacheEverything: true } });  // changes reach us in ≤ 2–3 min
     if (!resp.ok) throw new Error(`YASNO HTTP ${resp.status}`);
     groups = await resp.json();
     if (env.YASNO_MEMO) env.YASNO_MEMO.set(url, groups);
@@ -714,6 +714,16 @@ async function schedule(env) {
 
 const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const slotText = ([s, e]) => `${hhmm(s)}–${e >= 1440 ? "24:00" : hhmm(e)}`;
+
+/** What a changed schedule means right now: in a slot until when, or the next slot. */
+function scheduleNow(d, nowSec) {
+  const nowMin = (nowSec * 1000 - Date.parse(d.date)) / 60000;
+  const cur = d.off.find(([s, e]) => s <= nowMin && nowMin < e);
+  if (cur) return `⏳ Зараз за графіком відключення до ${slotText(cur).split("–")[1]}`;
+  const next = d.off.find(([s]) => s > nowMin);
+  if (next) return `⏭ Наступне: ${slotText(next)}, через ${duration((next[0] - nowMin) * 60)}`;
+  return "✅ Сьогодні більше відключень за графіком немає";
+}
 
 /** Telegram: tomorrow's schedule published / today's changed, and a heads-up before a planned outage. */
 async function scheduleAlerts(env, state, save, ctx) {
@@ -746,8 +756,24 @@ async function scheduleAlerts(env, state, save, ctx) {
     if (known || prev === undefined && which === "today") continue;
     const changed = prev && prev.split("|")[0] === d.date;
     const label = which === "today" ? "сьогодні" : "завтра";
-    await sendMessage(env, `📅 <b>${changed ? `Графік на ${label} змінився` : `Графік на ${label}`}</b> (група ${g})\n` +
-      (d.off.length ? d.off.map(slotText).join(", ") : "Відключень не заплановано ✨"));
+    const now = d.off.length ? d.off.map(slotText).join(", ") : "відключень не заплановано ✨";
+    if (!changed) {
+      await sendMessage(env, `📅 <b>Графік на ${label}</b> (група ${g})\n${now[0].toUpperCase() + now.slice(1)}`);
+      continue;
+    }
+    const was = prev.split("|").slice(1).join("|");
+    const before = was === "emergency" ? null : JSON.parse(was);
+    const lines = [before === null ? `📅 <b>Графік на ${label} знову діє</b> (група ${g})`
+                                   : `📅 <b>Графік на ${label} змінився</b> (група ${g})`];
+    if (before !== null) lines.push(`Було: ${before.length ? before.map(slotText).join(", ") : "без відключень"}`);
+    lines.push(`<b>Стало: ${now}</b>`);
+    if (before !== null) {
+      const sum = (list) => list.reduce((a, [x, y]) => a + (y - x), 0);
+      const dm = sum(d.off) - sum(before);
+      if (dm) lines.push(dm > 0 ? `➕ без світла на ${duration(dm * 60)} більше` : `➖ без світла на ${duration(-dm * 60)} менше`);
+    }
+    if (which === "today") lines.push(scheduleNow(d, nowSec));
+    await sendMessage(env, lines.filter(Boolean).join("\n"));
   }
   const t = sched.today;
   if (!t || t.status !== "ScheduleApplies") return;

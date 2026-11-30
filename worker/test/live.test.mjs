@@ -128,7 +128,7 @@ await tick({ v: 230 }); assert.equal(sent.filter((m) => m.includes("Графік
 if (nowMin + 20 < 1440) {
   yasno["9.1"].today = day(midnight, [{ start: nowMin + 20, end: Math.min(nowMin + 140, 1440), type: "Definite" }]);
   await tick({ v: 230, soc: 100, bp: 0 });
-  assert.ok(sent.some((m) => /Графік на сьогодні змінився/.test(m)));
+  assert.ok(sent.some((m) => /Графік на сьогодні змінився[\s\S]*Було: без відключень[\s\S]*Стало: [\s\S]*більше[\s\S]*Наступне: .*через/.test(m)));
   assert.ok(sent.some((m) => /відключення за графіком[\s\S]*Батарея 100%[\s\S]*з запасом/.test(m)));
   const k = sent.length; await tick({ v: 230, soc: 100 }); assert.equal(sent.length, k);   // once
   const statusTasks = [];

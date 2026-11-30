@@ -19,6 +19,7 @@ final class Store: ObservableObject {
     @Published var error: String?
     private var lastWidgetReload = Date.distantPast
     private var lastGridOn: Bool?
+    private var lastScheduleKey: String?
 
     func refresh() async {
         do {
@@ -32,10 +33,16 @@ final class Store: ObservableObject {
             error = nil
             LiveActivityManager.sync(with: r.live, schedule: r.schedule)
             let grid = r.live?.gridOn
-            if grid != lastGridOn || Date.now.timeIntervalSince(lastWidgetReload) > 600 {
+            // a new or changed YASNO schedule reaches the widgets at once, not at their next timeline
+            let scheduleKey = r.schedule.map { s in
+                [s.today, s.tomorrow].map { d in d.map { "\($0.date)|\($0.status)|\($0.intervals.map(\.start))|\($0.intervals.map(\.end))" } ?? "-" }
+                    .joined(separator: "/")
+            }
+            if grid != lastGridOn || scheduleKey != lastScheduleKey || Date.now.timeIntervalSince(lastWidgetReload) > 600 {
                 WidgetCenter.shared.reloadAllTimelines()
                 lastWidgetReload = .now
                 lastGridOn = grid
+                lastScheduleKey = scheduleKey
             }
         } catch {
             self.error = error.localizedDescription
