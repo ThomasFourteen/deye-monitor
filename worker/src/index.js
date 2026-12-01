@@ -730,25 +730,46 @@ async function scheduleAlerts(env, state, save, ctx) {
   const sched = await schedule(env).catch(() => null);
   if (!sched) return;
   const { nowSec, soc, drawW } = ctx;
+  // Around midnight an edge-cached YASNO answer can still be yesterday's: never act on one whose
+  // "today" isn't today, and never let a day slot go back in time.
+  const t0 = sched.today && Date.parse(sched.today.date);
+  if (!t0 || nowSec * 1000 < t0 || nowSec * 1000 >= t0 + 25 * 3600e3) return;
   const g = esc(sched.group);
+  const emergency = [];                       // days to announce, in one message
+  const announced = state.emergAnn || [];     // dates already announced as emergency
+  state.backPend = state.backPend || {};
   for (const [which, d] of [["today", sched.today], ["tomorrow", sched.tomorrow]]) {
     if (!d) continue;
-    if (d.status === "EmergencyShutdowns") {  // YASNO dropped the schedule: say so once per day
-      const ekey = `${d.date}|emergency`, sk = which === "today" ? "schedToday" : "schedTomorrow";
+    const sk = which === "today" ? "schedToday" : "schedTomorrow";
+    const prevDate = (state[sk] || "").split("|")[0];
+    if (prevDate && Date.parse(d.date) < Date.parse(prevDate)) continue;  // stale answer
+    if (d.status === "EmergencyShutdowns") {  // YASNO dropped the schedule: say so once per date
+      const ekey = `${d.date}|emergency`;
+      if (state.backPend[sk]) { delete state.backPend[sk]; await save(); }
       if (state[sk] === ekey) continue;
-      const knownE = which === "today" && state.schedTomorrow === ekey;  // announced yesterday as "завтра"
       state[sk] = ekey;
+      // already said, or simply continuing (today is emergency too): no new message
+      const quiet = announced.includes(d.date) ||
+        which === "today" && state.schedTomorrow === ekey ||           // said yesterday as "завтра"
+        which === "tomorrow" && sched.today.status === "EmergencyShutdowns";
+      if (!announced.includes(d.date)) announced.push(d.date);
+      state.emergAnn = announced.slice(-5);
       await save();
-      if (knownE) continue;
-      await sendMessage(env, `⚠️ <b>Екстрені відключення ${which === "today" ? "сьогодні" : "завтра"}</b> (група ${g})\n` +
-        "Графік не діє: світло можуть вимкнути будь-коли. Варто тримати батарею зарядженою.");
+      if (!quiet) emergency.push(which === "today" ? "сьогодні" : "завтра");
       continue;
     }
     if (d.status !== "ScheduleApplies") continue;
     const key = `${d.date}|${JSON.stringify(d.off)}`;
-    const stateKey = which === "today" ? "schedToday" : "schedTomorrow";
+    const stateKey = sk;
     if (state[stateKey] === key) continue;
     const prev = state[stateKey];
+    // YASNO flickers between "emergency" and a schedule: believe the schedule after 10 min
+    if (prev === `${d.date}|emergency`) {
+      const since = state.backPend[sk];
+      if (!since) { state.backPend[sk] = nowSec; await save(); continue; }
+      if (nowSec - since < 600) continue;
+      delete state.backPend[sk];
+    }
     // tomorrow becomes today at midnight: don't announce the same schedule twice
     const known = which === "today" && state.schedTomorrow === key;
     state[stateKey] = key;
@@ -774,6 +795,10 @@ async function scheduleAlerts(env, state, save, ctx) {
     }
     if (which === "today") lines.push(scheduleNow(d, nowSec));
     await sendMessage(env, lines.filter(Boolean).join("\n"));
+  }
+  if (emergency.length) {
+    await sendMessage(env, `⚠️ <b>Екстрені відключення ${emergency.join(" і ")}</b> (група ${g})\n` +
+      "Графік не діє: світло можуть вимкнути будь-коли. Варто тримати батарею зарядженою.");
   }
   const t = sched.today;
   if (!t || t.status !== "ScheduleApplies") return;

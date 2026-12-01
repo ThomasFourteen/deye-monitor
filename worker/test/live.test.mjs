@@ -270,4 +270,17 @@ assert.equal(emergencyMsgs(), e0 + 1);
 await tick({ v: 0 });
 assert.match(last(/Світло вимкнули/), /Екстрені відключення<\/b> — графік зараз не діє/);
 await tick({ v: 231 });
+// no spam: tomorrow's emergency while today's goes on, a stale midnight answer, and flicker are silent
+const n0 = sent.length;
+yasno["9.1"].tomorrow = day(tomorrowDate, [], "EmergencyShutdowns");
+await tick({ v: 231 });
+const yesterday = new Date(midnight.getTime() - 86400000);
+yasno["9.1"] = { today: day(yesterday, [], "EmergencyShutdowns"), tomorrow: day(midnight, [], "EmergencyShutdowns") };
+await tick({ v: 231 });
+yasno["9.1"] = { today: day(midnight, [{ start: 1400, end: 1440, type: "Definite" }]),
+                 tomorrow: day(tomorrowDate, [], "EmergencyShutdowns") };
+await tick({ v: 231 });                                  // schedule back: wait 10 min before believing it
+yasno["9.1"].today = day(midnight, [], "EmergencyShutdowns");
+await tick({ v: 231 });                                  // ...and it flickered back
+assert.deepEqual(sent.slice(n0).filter((m) => /Екстрені|Графік/.test(m)), []);
 console.log("worker tests passed:", sent.length, "messages");
