@@ -187,6 +187,9 @@ private struct BatteryCard: View {
                         } else if abs(bp) > 20 || math.isDischarging {
                             Text("\(Int(abs(bp))) Вт").font(.caption).foregroundStyle(.secondary).monospacedDigit()
                         }
+                        if live.gridOn == true, bp > 20, (live.gridPower ?? 0) < 30 {
+                            Text("світло є, інвертор ще не перемкнувся").font(.caption).foregroundStyle(Theme.warning)
+                        }
                     }
                 }
                 CapsuleMeter(fraction: soc / 100, tint: Theme.soc(soc))

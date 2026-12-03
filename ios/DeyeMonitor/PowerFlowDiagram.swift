@@ -2,7 +2,7 @@ import SwiftUI
 
 /// «Схема і потік енергії», drawn the way the flat is actually wired:
 ///
-///   Мережа ──●── Без резерву (плита, духовка, кондиціонери — інвертор їх не бачить)
+///   Мережа ──●── Плита, кондиціонери (лише від мережі:, духовка, кондиціонери — інвертор їх не бачить)
 ///            │
 ///   Батарея ── Інвертор ── Резерв (світло, розетки, холодильник, роутер)
 ///
@@ -32,16 +32,22 @@ struct PowerFlowCard: View {
 private extension PowerFlowCard {
     var caption: String {
         let load = Int(live.load ?? 0), bp = live.batteryPower ?? 0
+        let heavy = " Угорі праворуч — плита, духовка, кондиціонери, теплі підлоги: вони підключені лише до мережі, " +
+            "без батареї, тож при відключенні не працюють, а їхнього споживання інвертор не бачить."
+        if live.gridOn == true, bp > 20, (live.gridPower ?? 0) < 30 {
+            return "Світло щойно дали: інвертор спершу перевіряє мережу (зазвичай 1–5 хв) і поки живить квартиру " +
+                "від батареї (\(Int(bp)) Вт). Потім перемкнеться на мережу сам." + heavy
+        }
         if live.gridOn == true {
             let own = max(0, Int((live.gridPower ?? 0) - (live.load ?? 0)))
             let battery = bp < -20 && (live.soc ?? 0) < 99 ? "заряджає батарею" : "тримає батарею повною"
             return "Світло є: резервні лінії (\(load) Вт) беруть мережу через інвертор напряму. Інвертор \(battery)" +
-                (own > 5 ? " (ще ≈ \(own) Вт)." : ".") + " Лінії без резерву інвертор не вимірює."
+                (own > 5 ? " (ще ≈ \(own) Вт)." : ".") + heavy
         }
         if live.soc == nil { return "Світла немає, даних від батареї теж." }
         let draw = Int(live.drawW ?? max(Double(load) + selfUseW, bp))
         return "Світла немає: працюють лише резервні лінії. Батарея віддає ≈ \(draw) Вт — \(load) Вт квартира " +
-            "і ≈ \(Int(selfUseW)) Вт сам інвертор."
+            "і ≈ \(Int(selfUseW)) Вт сам інвертор." + heavy
     }
 }
 
@@ -58,6 +64,8 @@ struct PowerFlowDiagram: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var gridOn: Bool { live.gridOn == true }
+    /// The grid is back but the inverter is still checking it before it switches over, so the battery feeds the flat.
+    private var switching: Bool { gridOn && bp > 20 && gp < 30 }
     private var gp: Double { live.gridPower ?? 0 }
     private var bp: Double { live.batteryPower ?? 0 }
     private var load: Double { live.load ?? 0 }
@@ -70,7 +78,7 @@ struct PowerFlowDiagram: View {
     }
     private var nonReserveFlow: Flow { gridOn ? Flow(kind: .powered) : Flow(kind: .dead) }
     private var loadFlow: Flow {
-        load > 5 ? Flow(kind: .moving, color: gridOn ? Theme.good : Theme.warning, watts: load)
+        load > 5 ? Flow(kind: .moving, color: gridOn && !switching ? Theme.good : Theme.warning, watts: load)
                  : Flow(kind: gridOn || live.soc != nil ? .powered : .dead)
     }
     private var batteryFlow: Flow {
@@ -106,8 +114,8 @@ struct PowerFlowDiagram: View {
                 labels("Мережа", gridOn ? (live.voltage.map { "\(Int($0)) В" } ?? "є") : "немає",
                        tint: gridOn ? nil : Theme.critical).position(L.below(L.grid))
 
-                tile("square.stack.3d.down.right", dim: !gridOn).position(L.nonReserve)
-                labels("Без резерву", "плита, кондиціонери").position(L.below(L.nonReserve))
+                tile("stove.fill", dim: !gridOn).position(L.nonReserve)
+                labels("Плита, кондиц.", gridOn ? "лише від мережі" : "не працюють", tint: gridOn ? nil : Theme.critical).position(L.below(L.nonReserve))
 
                 tile(Fmt.batterySymbol(live.soc), dim: live.soc == nil,
                      ring: live.soc == nil ? nil : Theme.soc(live.soc)).position(L.battery)
@@ -118,7 +126,8 @@ struct PowerFlowDiagram: View {
                     .position(L.below(L.flat))
 
                 tile("rectangle.portrait.inset.filled", dim: false, ring: Theme.series, size: 60).position(L.inverter)
-                labels("Інвертор", gridOn ? "мережа напряму" : "від батареї").position(L.below(L.inverter, half: 30))
+                labels("Інвертор", switching ? "перевіряє мережу" : gridOn ? "мережа напряму" : "від батареї",
+                       tint: switching ? Theme.warning : nil).position(L.below(L.inverter, half: 30))
             }
         }
         .accessibilityElement(children: .ignore)
