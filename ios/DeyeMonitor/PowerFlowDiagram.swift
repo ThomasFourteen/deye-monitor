@@ -11,6 +11,7 @@ import SwiftUI
 /// carries its power in watts, gets thicker with it, and its pulses run faster the more flows.
 struct PowerFlowCard: View {
     let live: Live
+    @State private var info = false
     private var selfUseW: Double { live.selfUseW ?? BatteryMath.defaultSelfUseW }
 
     var body: some View {
@@ -21,33 +22,48 @@ struct PowerFlowCard: View {
                 if let u = live.updatedDate {
                     Text(Fmt.time(u)).font(.caption).foregroundStyle(.tertiary).monospacedDigit()
                 }
+                Button { withAnimation(.snappy) { info.toggle() } } label: {
+                    Image(systemName: info ? "info.circle.fill" : "info.circle").font(.subheadline)
+                }
+                .tint(.secondary)
+                .accessibilityLabel("Пояснення до схеми")
             }
-            PowerFlowDiagram(live: live).frame(height: 268)
-            Text(caption).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            PowerFlowDiagram(live: live).frame(height: 228)
+            Text(caption).font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+            if info {
+                Text(explanation).font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+            }
         }
         .glassCard()
     }
 }
 
 private extension PowerFlowCard {
+    /// One line: what is happening right now.
     var caption: String {
-        let load = Int(live.load ?? 0), bp = live.batteryPower ?? 0
-        let heavy = " Угорі праворуч — плита, духовка, кондиціонери, теплі підлоги: вони підключені лише до мережі, " +
-            "без батареї, тож при відключенні не працюють, а їхнього споживання інвертор не бачить."
+        let bp = live.batteryPower ?? 0
         if live.gridOn == true, bp > 20, (live.gridPower ?? 0) < 30 {
-            return "Світло щойно дали: інвертор спершу перевіряє мережу (зазвичай 1–5 хв) і поки живить квартиру " +
-                "від батареї (\(Int(bp)) Вт). Потім перемкнеться на мережу сам." + heavy
+            return "Світло щойно дали · інвертор перевіряє мережу, поки від батареї"
         }
         if live.gridOn == true {
-            let own = max(0, Int((live.gridPower ?? 0) - (live.load ?? 0)))
-            let battery = bp < -20 && (live.soc ?? 0) < 99 ? "заряджає батарею" : "тримає батарею повною"
-            return "Світло є: резервні лінії (\(load) Вт) беруть мережу через інвертор напряму. Інвертор \(battery)" +
-                (own > 5 ? " (ще ≈ \(own) Вт)." : ".") + heavy
+            return bp < -20 && (live.soc ?? 0) < 99 ? "Світло є · квартира від мережі, батарея заряджається"
+                                                    : "Світло є · квартира від мережі, батарея повна"
         }
-        if live.soc == nil { return "Світла немає, даних від батареї теж." }
-        let draw = Int(live.drawW ?? max(Double(load) + selfUseW, bp))
-        return "Світла немає: працюють лише резервні лінії. Батарея віддає ≈ \(draw) Вт — \(load) Вт квартира " +
-            "і ≈ \(Int(selfUseW)) Вт сам інвертор." + heavy
+        if live.soc == nil { return "Світла немає · даних від батареї теж немає" }
+        return "Світла немає · резервні лінії від батареї, ≈ \(Int(live.drawW ?? bp)) Вт"
+    }
+
+    /// Behind ⓘ: how the flat is wired and what each number means.
+    var explanation: String {
+        "Мережа заходить в інвертор, а з нього — на резервні лінії (світло, розетки, холодильник, роутер). " +
+        "Поки світло є, інвертор пропускає мережу на квартиру напряму й лише заряджає батарею; без світла резервні " +
+        "лінії живить батарея, а сам інвертор бере ще ≈ \(Int(selfUseW)) Вт.\n" +
+        "«Плита, кондиц.» — це плита, духовка, кондиціонери, теплі підлоги, бойлер і пральна: вони підключені до " +
+        "мережі в обхід інвертора, тому без світла не працюють, а скільки вони беруть, інвертор не бачить. " +
+        "Щоб це бачити, на загальний ввід треба поставити трансформатор струму (CT) інвертора.\n" +
+        "Коли світло повертається, інвертор 1–5 хв перевіряє мережу і лише потім на неї перемикається."
     }
 }
 
@@ -102,7 +118,7 @@ struct PowerFlowDiagram: View {
                         draw(&ctx, L.batteryPath, batteryFlow, time)
                         let j = L.junction
                         ctx.fill(Path(ellipseIn: CGRect(x: j.x - 4, y: j.y - 4, width: 8, height: 8)),
-                                 with: .color(gridOn ? Theme.good : .primary.opacity(0.3)))
+                                 with: .color(.primary.opacity(gridOn ? 0.4 : 0.2)))
                     }
                 }
 
@@ -151,23 +167,21 @@ struct PowerFlowDiagram: View {
         case .powered:
             ctx.stroke(path, with: .color(.primary.opacity(0.22)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
         case .moving:
-            // thicker with power: 2 pt at idle, 6 pt at 3 kW and above
-            let width = 2 + min(f.watts / 3000, 1) * 4
-            ctx.stroke(path, with: .color(f.color.opacity(0.28)), style: StrokeStyle(lineWidth: width, lineCap: .round))
-            // and faster: one trip every 3 s at a trickle, every 0.8 s at 2 kW
-            let period = max(0.8, 3 - f.watts / 900)
-            for k in 0..<3 {
-                var p = (time / period + Double(k) / 3).truncatingRemainder(dividingBy: 1)
-                if !f.forward { p = 1 - p }
-                let tail = 0.16
-                let from = f.forward ? max(0, p - tail) : p, to = f.forward ? p : min(1, p + tail)
-                ctx.stroke(path.trimmedPath(from: from, to: to), with: .color(f.color.opacity(0.85)),
-                           style: StrokeStyle(lineWidth: width, lineCap: .round))
-                let head = path.trimmedPath(from: f.forward ? max(0, p - 0.001) : p, to: f.forward ? p : min(1, p + 0.001))
-                if let pt = head.currentPoint {
-                    let r = width / 2 + 2
-                    ctx.fill(Path(ellipseIn: CGRect(x: pt.x - r, y: pt.y - r, width: 2 * r, height: 2 * r)), with: .color(f.color))
-                }
+            // a thin line, a touch thicker with power; one soft dot travelling with the energy
+            let width = 1.5 + min(f.watts / 3000, 1) * 1.5
+            ctx.stroke(path, with: .color(f.color.opacity(0.3)), style: StrokeStyle(lineWidth: width, lineCap: .round))
+            let period = max(1.6, 4 - f.watts / 1000)          // 4 s at a trickle, 1.6 s at 2.4 kW and above
+            var p = (time / period).truncatingRemainder(dividingBy: 1)
+            if !f.forward { p = 1 - p }
+            let tail = 0.22
+            let from = f.forward ? max(0, p - tail) : p, to = f.forward ? p : min(1, p + tail)
+            ctx.stroke(path.trimmedPath(from: from, to: to),
+                       with: .color(f.color.opacity(0.45)), style: StrokeStyle(lineWidth: width, lineCap: .round))
+            let head = path.trimmedPath(from: f.forward ? max(0, p - 0.001) : p, to: f.forward ? p : min(1, p + 0.001))
+            if let pt = head.currentPoint {
+                let r = width / 2 + 1.5
+                ctx.fill(Path(ellipseIn: CGRect(x: pt.x - r, y: pt.y - r, width: 2 * r, height: 2 * r)),
+                         with: .color(f.color.opacity(0.8)))
             }
         }
     }
@@ -175,10 +189,10 @@ struct PowerFlowDiagram: View {
     @ViewBuilder private func pill(_ f: Flow) -> some View {
         if f.kind == .moving {
             Text("\(Int(f.watts.rounded())) Вт")
-                .font(.caption.weight(.semibold)).monospacedDigit()
-                .padding(.horizontal, 7).padding(.vertical, 2)
-                .background(.background.opacity(0.85), in: Capsule())
-                .overlay(Capsule().strokeBorder(f.color.opacity(0.5), lineWidth: 1))
+                .font(.caption2.weight(.semibold)).monospacedDigit()
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 6).padding(.vertical, 1)
+                .background(.background.opacity(0.7), in: Capsule())
                 .fixedSize()
         }
     }
@@ -207,10 +221,10 @@ private struct Layout {
     private let half: CGFloat = 26          // half a node tile
     private let invHalf: CGFloat = 30
 
-    var grid: CGPoint { CGPoint(x: size.width * 0.15, y: size.height * 0.17) }
-    var nonReserve: CGPoint { CGPoint(x: size.width * 0.85, y: size.height * 0.17) }
+    var grid: CGPoint { CGPoint(x: size.width * 0.15, y: size.height * 0.19) }
+    var nonReserve: CGPoint { CGPoint(x: size.width * 0.85, y: grid.y) }
     var junction: CGPoint { CGPoint(x: size.width * 0.5, y: grid.y) }
-    var inverter: CGPoint { CGPoint(x: size.width * 0.5, y: size.height * 0.62) }
+    var inverter: CGPoint { CGPoint(x: size.width * 0.5, y: size.height * 0.66) }
     var battery: CGPoint { CGPoint(x: size.width * 0.15, y: inverter.y) }
     var flat: CGPoint { CGPoint(x: size.width * 0.85, y: inverter.y) }
 
@@ -264,7 +278,7 @@ private struct GlassTile: ViewModifier {
                 content.background(.regularMaterial, in: shape)
             }
         }
-        .overlay(shape.strokeBorder(stroke ?? .clear, lineWidth: 1.5))
+        .overlay(shape.strokeBorder((stroke ?? .clear).opacity(0.45), lineWidth: 1))
         .shadow(color: .black.opacity(0.06), radius: 8, y: 3)
     }
 }
