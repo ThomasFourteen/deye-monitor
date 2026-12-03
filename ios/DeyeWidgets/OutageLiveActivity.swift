@@ -30,10 +30,10 @@ struct OutageLiveActivity: Widget {
                         Text("не було \(Fmt.duration(r.timeIntervalSince(s.since)))").font(.title3.weight(.semibold))
                     } else if let end = s.plannedEnd, end > .now {
                         VStack(spacing: 0) {
-                            Text(end, style: .relative)
+                            Text(s.since, style: .relative)
                                 .font(.system(size: 34, weight: .semibold, design: .rounded)).monospacedDigit()
                                 .multilineTextAlignment(.center)
-                            Text("увімкнуть о \(Fmt.time(end))").font(.caption2).foregroundStyle(.secondary)
+                            Text("з \(Fmt.time(s.since)) · за графіком до \(Fmt.time(end))").font(.caption2).foregroundStyle(.secondary)
                         }
                     } else {
                         Text(s.since, style: .relative)
@@ -60,9 +60,6 @@ struct OutageLiveActivity: Widget {
             } compactTrailing: {
                 if restored {
                     Text("є").foregroundStyle(green)
-                } else if let end = s.plannedEnd, end > .now {
-                    Text(end, style: .relative)
-                        .monospacedDigit().frame(maxWidth: 56).foregroundStyle(red)
                 } else {
                     Text(s.since, style: .relative)
                         .monospacedDigit().frame(maxWidth: 56).foregroundStyle(red)
@@ -94,12 +91,12 @@ private struct LockScreenOutage: View {
                     .font(.system(size: 28, weight: .semibold, design: .rounded))
             } else if let end = state.plannedEnd, end > .now {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(end, style: .relative)
+                    Text(state.since, style: .relative)
                         .font(.system(size: 40, weight: .semibold, design: .rounded)).monospacedDigit()
                     Spacer()
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text("увімкнуть о \(Fmt.time(end))").font(.caption.weight(.semibold))
-                        Text("за графіком · з \(Fmt.time(state.since))").font(.caption2).foregroundStyle(.secondary)
+                        Text("з \(Fmt.time(state.since))").font(.caption.weight(.semibold))
+                        Text("за графіком до \(Fmt.time(end))").font(.caption2).foregroundStyle(.secondary)
                     }
                 }
                 if let empty = state.emptyAt, empty > .now {

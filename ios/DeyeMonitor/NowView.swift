@@ -4,34 +4,23 @@ import SwiftUI
 struct NowView: View {
     @ObservedObject var store: Store
 
+    @AppStorage("nowOrder") private var orderRaw = ""
+    @AppStorage("nowHidden") private var hiddenRaw = ""
+    @State private var arranging = false
+
     var body: some View {
         let live = store.response?.live
-        let stats = store.response?.data
-        let state = PowerState(live)
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
-                if let live {
-                    Hero(live: live, stats: stats, state: state, schedule: store.response?.schedule)
-                        .padding(.vertical, 18)
-                    if state == .off, live.soc != nil {
-                        OutageModeCard(live: live, stats: stats, schedule: store.response?.schedule)
+                if live != nil {
+                    ForEach(NowBlock.ordered(orderRaw).filter { !NowBlock.hidden(hiddenRaw).contains($0) }) { b in
+                        block(b)
                     }
-                    if let schedule = store.response?.schedule {
-                        ScheduleCard(schedule: schedule, live: live, stats: stats)
-                    }
-                    BatteryCard(live: live, stats: stats, state: state)
-                    PowerFlowCard(live: live)
                 } else if let error = store.error {
                     Text(error).foregroundStyle(.secondary).glassCard()
                 } else {
                     ProgressView().frame(maxWidth: .infinity).padding(.top, 120)
-                }
-                if let stats {
-                    if store.response?.schedule == nil {  // the schedule card already shows today, plan vs actual
-                        TodayCard(outages: stats.outages ?? [], accent: state.accent)
-                    }
-                    WeekGlance(week: stats.week)
                 }
             }
             .padding(.horizontal, 20)
@@ -39,10 +28,40 @@ struct NowView: View {
         }
         .scrollIndicators(.hidden)
         .refreshable { await store.refresh() }
+        .sheet(isPresented: $arranging) { NowArrangeSheet(orderRaw: $orderRaw, hiddenRaw: $hiddenRaw) }
+    }
+
+    @ViewBuilder private func block(_ b: NowBlock) -> some View {
+        let live = store.response?.live
+        let stats = store.response?.data
+        let schedule = store.response?.schedule
+        let state = PowerState(live)
+        if let live {
+            switch b {
+            case .status:
+                Hero(live: live, stats: stats, state: state, schedule: schedule).padding(.vertical, 10)
+            case .battery:
+                BatteryCard(live: live, stats: stats, state: state)
+            case .flow:
+                PowerFlowCard(live: live)
+            case .outage:
+                if state == .off, live.soc != nil { OutageModeCard(live: live, stats: stats, schedule: schedule) }
+            case .schedule:
+                if let schedule { ScheduleCard(schedule: schedule, live: live, stats: stats) }
+                else if let stats { TodayCard(outages: stats.outages ?? [], accent: state.accent) }
+            case .week:
+                if let stats { WeekGlance(week: stats.week) }
+            }
+        }
     }
 
     private var header: some View {
-        HStack {
+        HStack(spacing: 10) {
+            Button { arranging = true } label: {
+                Image(systemName: "square.grid.3x1.below.line.grid.1x2").font(.subheadline.weight(.semibold))
+            }
+            .tint(.secondary)
+            .accessibilityLabel("Порядок блоків")
             Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Fmt.uk)))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
@@ -86,19 +105,7 @@ private struct Hero: View {
                 Text(state.title)
                     .font(.display(22))
             }
-            if state == .off, let end = schedule?.plannedEnd(since: since), end > .now {
-                // planned outage: count down to the scheduled switch-on
-                Text(end, style: .relative)
-                    .font(.display(64, .semibold))
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                Text("за графіком увімкнуть о \(Fmt.time(end))").font(.headline)
-                if let since {
-                    (Text("вимкнули о \(Fmt.time(since)) · без світла ") + Text(since, style: .relative))
-                        .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
-                }
-            } else if state == .unknown, let u = live.updatedDate {
+            if state == .unknown, let u = live.updatedDate {
                 Text("останні дані о \(Fmt.time(u))").font(.display(40)).monospacedDigit()
                 Text("Схоже, у квартирі немає світла й інтернету").font(.subheadline).foregroundStyle(.secondary)
             } else if let since {
@@ -112,6 +119,10 @@ private struct Hero: View {
                      + (live.voltage.map { state == .on ? " · \(Int($0)) В" : "" } ?? ""))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                if state == .off, let end = schedule?.plannedEnd(since: since), end > .now {
+                    (Text("за графіком увімкнуть о \(Fmt.time(end)) · через ") + Text(end, style: .relative))
+                        .font(.headline).monospacedDigit()
+                }
                 if state == .off, let end = schedule?.plannedEnd(since: since), end <= .now {
                     Text("за графіком мали увімкнути о \(Fmt.time(end)) — запізнюються на \(Fmt.duration(Date.now.timeIntervalSince(end)))")
                         .font(.subheadline).foregroundStyle(Theme.warning)
@@ -195,6 +206,26 @@ private struct BatteryCard: View {
             } else {
                 Text("немає даних від BMS").font(.display(22)).foregroundStyle(.secondary)
             }
+            Divider().opacity(0.4)
+            // what the flat draws right now, next to what is left
+            HStack(alignment: .lastTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Label("Споживання зараз", systemImage: "house.fill").font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Metric(value: live.load.map { "\(Int($0))" } ?? "—", unit: "Вт", size: 30)
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 2) {
+                    if let kwh = live.today?.consumptionKwh {
+                        Text("сьогодні \(Fmt.number(kwh)) кВт·год").font(.subheadline.weight(.medium)).monospacedDigit()
+                    }
+                    if live.gridOn == true, let imp = live.today?.importedKwh {
+                        Text("з мережі \(Fmt.number(imp)) кВт·год").font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                    } else if live.gridOn == false {
+                        Text("усе — з батареї").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
         }
         .glassCard()
         .contentShape(Rectangle())
@@ -269,5 +300,94 @@ private struct WeekGlance: View {
             }
             .glassCard(radius: 24, padding: 16)
         }
+    }
+}
+
+// MARK: - Order of blocks
+
+enum NowBlock: String, CaseIterable, Identifiable {
+    case battery, flow, status, outage, schedule, week
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .battery: "Батарея і споживання"
+        case .flow: "Схема і потік енергії"
+        case .status: "Світло є / немає, таймер"
+        case .outage: "Режим без світла"
+        case .schedule: "Графік на сьогодні"
+        case .week: "7 днів"
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .battery: "battery.75percent"
+        case .flow: "point.3.connected.trianglepath.dotted"
+        case .status: "bolt.fill"
+        case .outage: "bolt.slash"
+        case .schedule: "calendar"
+        case .week: "chart.bar"
+        }
+    }
+    var note: String? { self == .outage ? "видно лише коли світла немає" : nil }
+
+    /// The saved order, with any block a newer version added appended at the end.
+    static func ordered(_ raw: String) -> [NowBlock] {
+        var list = raw.split(separator: ",").compactMap { NowBlock(rawValue: String($0)) }
+        for b in allCases where !list.contains(b) { list.append(b) }
+        return list
+    }
+    static func hidden(_ raw: String) -> Set<NowBlock> {
+        Set(raw.split(separator: ",").compactMap { NowBlock(rawValue: String($0)) })
+    }
+}
+
+private struct NowArrangeSheet: View {
+    @Binding var orderRaw: String
+    @Binding var hiddenRaw: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let order = NowBlock.ordered(orderRaw)
+        let hidden = NowBlock.hidden(hiddenRaw)
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(order) { b in
+                        HStack(spacing: 12) {
+                            Image(systemName: b.symbol).frame(width: 24).foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(b.title)
+                                if let n = b.note { Text(n).font(.caption).foregroundStyle(.secondary) }
+                            }
+                            Spacer()
+                            Toggle("", isOn: Binding(
+                                get: { !hidden.contains(b) },
+                                set: { on in
+                                    var h = hidden
+                                    if on { h.remove(b) } else { h.insert(b) }
+                                    hiddenRaw = h.map(\.rawValue).sorted().joined(separator: ",")
+                                }))
+                            .labelsHidden()
+                        }
+                    }
+                    .onMove { from, to in
+                        var o = order
+                        o.move(fromOffsets: from, toOffset: to)
+                        orderRaw = o.map(\.rawValue).joined(separator: ",")
+                    }
+                } footer: {
+                    Text("Перетягни ≡, щоб змінити порядок. Вимикач ховає блок.")
+                }
+                Section {
+                    Button("Як було спочатку") { orderRaw = ""; hiddenRaw = "" }
+                }
+            }
+            .environment(\.editMode, .constant(.active))
+            .navigationTitle("Блоки на «Зараз»")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Готово") { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
     }
 }

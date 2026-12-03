@@ -103,7 +103,9 @@ struct PowerWidgetView: View {
     var body: some View {
         switch family {
         case .accessoryInline:
-            if let on = plannedOn {
+            if let on = plannedOn, let since {
+                Text("🔌 ") + Text(since, style: .relative) + Text(" · до \(Fmt.time(on))")
+            } else if let on = plannedOn {
                 Text("🔌 до \(Fmt.time(on)) · ") + Text(on, style: .relative)
             } else if let off = plannedOff {
                 Text("💡 відкл. \(Fmt.until(off, now: entry.date))")
@@ -123,11 +125,11 @@ struct PowerWidgetView: View {
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 0) {
                 Label(state.title, systemImage: state.symbol).font(.headline).widgetAccentable()
-                if let on = plannedOn {
-                    Text(on, style: .relative)
-                        .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
-                } else if let since {
+                if let since {
                     Text(since, style: .relative)
+                        .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
+                } else if let on = plannedOn {
+                    Text(on, style: .relative)
                         .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
                 }
                 Text([plannedLine, "\(live?.soc.map { "\(Int($0))%" } ?? "—")"].compactMap { $0 }.joined(separator: " · "))
@@ -207,17 +209,14 @@ struct PowerWidgetView: View {
                 Text(state.title).font(.system(.subheadline, design: .rounded).weight(.semibold))
             }
             .lineLimit(1).minimumScaleFactor(0.8)
-            if let on = plannedOn {
-                Text(on, style: .relative)
+            if let on = plannedOn, let since {
+                // the real outage counts; the schedule only says when it should end
+                Text(since, style: .relative)
                     .font(.system(size: 30, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text("увімкнуть о \(Fmt.time(on))").font(.caption2.weight(.semibold))
-                if family != .systemSmall, let since {
-                    (Text(family == .systemLarge ? "вимкнули о \(Fmt.time(since)) · " : "з \(Fmt.time(since)) · ")
-                     + Text(since, style: .relative))
-                        .font(.caption2).foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
-                }
+                Text("з \(Fmt.time(since)) · до \(Fmt.time(on))").font(.caption2.weight(.semibold))
+                    .lineLimit(1).minimumScaleFactor(0.8)
             } else if let since {
                 Text(since, style: .relative)
                     .font(.system(size: 30, weight: .semibold, design: .rounded))
