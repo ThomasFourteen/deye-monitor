@@ -165,7 +165,7 @@ struct PowerWidgetView: View {
                     }
                 }
                 CapsuleMeter(fraction: (live?.soc ?? 0) / 100,
-                             tint: (live?.soc ?? 100) < 20 ? Theme.critical : (live?.soc ?? 100) < 40 ? Theme.warning : state.accent,
+                             tint: Theme.soc(live?.soc),
                              height: 6)
                 flowRow(compact: false)
                 Divider().opacity(0.3)
@@ -244,7 +244,7 @@ struct PowerWidgetView: View {
                 }
             }
             CapsuleMeter(fraction: (live?.soc ?? 0) / 100,
-                         tint: (live?.soc ?? 100) < 20 ? Theme.critical : (live?.soc ?? 100) < 40 ? Theme.warning : state.accent,
+                         tint: Theme.soc(live?.soc),
                          height: 6)
         }
     }

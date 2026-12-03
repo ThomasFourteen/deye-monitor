@@ -44,7 +44,7 @@ struct BatteryDetailView: View {
                 Circle().stroke(.primary.opacity(0.08), lineWidth: 16)
                 Circle()
                     .trim(from: 0, to: CGFloat((m.soc ?? 0) / 100))
-                    .stroke(m.soc.map { $0 < 20 ? Theme.critical : $0 < 40 ? Theme.warning : state.accent } ?? Theme.noData,
+                    .stroke(Theme.soc(m.soc),
                             style: StrokeStyle(lineWidth: 16, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 Capsule()  // reserve marker at the cut-off level

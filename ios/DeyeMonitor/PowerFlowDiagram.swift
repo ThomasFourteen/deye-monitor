@@ -110,7 +110,7 @@ struct PowerFlowDiagram: View {
                 labels("Без резерву", "плита, кондиціонери").position(L.below(L.nonReserve))
 
                 tile(Fmt.batterySymbol(live.soc), dim: live.soc == nil,
-                     ring: (live.soc ?? 100) < 20 ? Theme.critical : nil).position(L.battery)
+                     ring: live.soc == nil ? nil : Theme.soc(live.soc)).position(L.battery)
                 labels(live.soc.map { "\(Int($0))%" } ?? "—", "Батарея", big: true).position(L.below(L.battery))
 
                 tile("house.fill", dim: !gridOn && live.soc == nil).position(L.flat)

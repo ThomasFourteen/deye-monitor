@@ -12,6 +12,11 @@ enum Theme {
     static let warning = Color(hex: 0xfab219)
     static let critical = Color(hex: 0xd03b3b)
     static let noData = Color(light: 0xe3e2dd, dark: 0x2a2a28)
+    /// Battery colour by how full it is, not by whether the grid is on: green ≥ 50 %, amber ≥ 20 %, red below.
+    static func soc(_ v: Double?) -> Color {
+        guard let v else { return noData }
+        return v < 20 ? critical : v < 50 ? warning : good
+    }
     static let card = Color(light: 0xffffff, dark: 0x1a1a19)
     static let tile = Color(light: 0xfcfcfb, dark: 0x1f1f1e)
     static let line = Color(light: 0xe6e5e0, dark: 0x2c2c2a)

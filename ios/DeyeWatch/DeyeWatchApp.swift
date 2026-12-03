@@ -55,7 +55,7 @@ struct WatchStatusView: View {
                         }
                     }
                     .padding(.top, 4)
-                    CapsuleMeter(fraction: soc / 100, tint: soc < 20 ? Theme.critical : soc < 40 ? Theme.warning : state.accent, height: 6)
+                    CapsuleMeter(fraction: soc / 100, tint: Theme.soc(soc), height: 6)
                 } else if store.live != nil {
                     Text("немає даних від BMS").font(.caption).foregroundStyle(.secondary).padding(.top, 4)
                 }

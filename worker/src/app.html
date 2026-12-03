@@ -435,7 +435,7 @@ function batteryAndFlow(L) {
   if (!L || L.error) return "";
   const soc = L.soc;
   const R = 52, C = 2 * Math.PI * R;
-  const color = soc === null ? "var(--nodata)" : soc < 20 ? "var(--critical)" : soc < 40 ? "var(--warning)" : "var(--good)";
+  const color = soc === null ? "var(--nodata)" : soc < 20 ? "var(--critical)" : soc < 50 ? "var(--warning)" : "var(--good)";
   // off-grid the battery also feeds the inverter itself: show the real draw, not the noisy reading
   const bp = !L.gridOn && L.drawW !== null && L.drawW !== undefined ? Math.round(L.drawW) : L.batteryPower;
   const mode = soc === null ? "немає даних від BMS" : bp < -20 ? (soc >= 99 && -bp < 300 ? "повна · підтримується" : `заряджається · ${-bp} Вт`)

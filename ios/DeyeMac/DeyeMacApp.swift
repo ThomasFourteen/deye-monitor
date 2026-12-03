@@ -107,7 +107,7 @@ private struct MacPanel: View {
                     Metric(value: math.soc.map { "\(Int($0))" } ?? "—", unit: "%", size: 22)
                 }
                 CapsuleMeter(fraction: (math.soc ?? 0) / 100,
-                             tint: (math.soc ?? 100) < 20 ? Theme.critical : (math.soc ?? 100) < 40 ? Theme.warning : state.accent,
+                             tint: Theme.soc(math.soc),
                              height: 6)
                 HStack {
                     Text(batteryLine(math, live: live)).font(.caption)

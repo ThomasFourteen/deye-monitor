@@ -189,7 +189,7 @@ private struct BatteryCard: View {
                         }
                     }
                 }
-                CapsuleMeter(fraction: soc / 100, tint: soc < 20 ? Theme.critical : soc < 40 ? Theme.warning : state.accent)
+                CapsuleMeter(fraction: soc / 100, tint: Theme.soc(soc))
                 HStack {
                     // off-grid the runtime lives in «Режим без світла» only
                     if let h = math.hoursToFull {
