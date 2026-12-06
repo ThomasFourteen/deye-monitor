@@ -116,6 +116,8 @@ private struct DayContent: View {
                 tile("Напруга", range(t.vMin, t.vMax), "В", nil)
             }
 
+            HourlyConsumptionCard(detail: detail)
+
             chartCard("Потужність", legend: [("Квартира", Theme.series), ("Мережа", Theme.good)]) {
                 Chart {
                     outageMarks

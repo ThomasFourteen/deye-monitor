@@ -331,7 +331,9 @@ struct StatsCard: View {
                         if let d = date(at: v.location, proxy, geo) { drill(into: d) }
                     }.exclusively(before: SpatialTapGesture().onEnded { v in
                         guard let d = date(at: v.location, proxy, geo), d <= .now else { return }
-                        withAnimation(.snappy) { picked = picked.map { cal.isDate($0, equalTo: d, toGranularity: unit) } == true ? nil : d }
+                        // no animation: Swift Charts redraws the recoloured bars and briefly shows the old selection
+                        var tx = Transaction(); tx.disablesAnimations = true
+                        withTransaction(tx) { picked = picked.map { cal.isDate($0, equalTo: d, toGranularity: unit) } == true ? nil : d }
                     }))
                     .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { v in
                         guard abs(v.translation.width) > 2 * abs(v.translation.height), abs(v.translation.width) > 50 else { return }
@@ -385,7 +387,7 @@ struct StatsCard: View {
                 HStack {
                     Text("Торкнись години · гортай вбік — інший день")
                     Spacer()
-                    Button("Детальні графіки") { showDetail = true }.font(.caption.weight(.semibold)).foregroundStyle(Theme.series)
+                    Button("Погодинно і графіки") { showDetail = true }.font(.caption.weight(.semibold)).foregroundStyle(Theme.series)
                 }
             } else {
                 Text("Торкнись стовпчика · двічі — відкрити день · щипок — змінити масштаб")
