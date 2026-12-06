@@ -24,6 +24,8 @@ const COMMANDS = { status: "Чи є світло зараз, заряд бата
 const SOC_ALERTS = [30, 15];
 const BATTERY_WH = 11800, CUTOFF_SOC = 10;   // the owner's battery; guests carry their own (env.BATTERY_WH)
 const V_HIGH = 250, V_LOW = 200, V_OK = [205, 245];  // grid voltage alert band with hysteresis
+// a heater or boiler left on: the reserve lines above HEAVY_W for HEAVY_MIN, once until they calm down
+const HEAVY_W = 1500, HEAVY_MIN = 60, HEAVY_CALM_W = 800, HEAVY_CALM_MIN = 10;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 // Deye single-phase LV hybrid: 6 kW from the battery; the grid relay passes ~35 A (≈ 8 kW).
 const INVERTER_W = 6000, BYPASS_W = 8000, NEAR_LIMIT = 0.85, PEAK_COOLDOWN_S = 1800;
@@ -311,12 +313,34 @@ async function liveCheck(env) {
     await save();
   }
 
+  await heavyLoadAlert(env, state, save, { load, updated, gridOn, soc });
   await techAlerts(env, state, save, { gridOn, soc, updated, num });
   // what the battery would give if the grid went down now: the flat plus the inverter itself
   await scheduleAlerts(env, state, save, { nowSec, soc, drawW: load === null ? null : load + selfUse });
 
   // serious Deye alerts, checked every 5 minutes
   if (new Date().getUTCMinutes() % 5 === 0) await checkDeyeAlerts(env, sn, nowSec);
+}
+
+/** One message when the reserve lines draw a lot for an hour on end (often a heater left on). */
+async function heavyLoadAlert(env, state, save, { load, updated, gridOn, soc }) {
+  if (load === null || !updated) return;
+  const h = state.heavy || null;
+  if (load >= HEAVY_W) {
+    if (!h) { state.heavy = { from: updated }; return save(); }
+    if (h.calm) { delete h.calm; await save(); }
+    if (!h.fired && updated - h.from >= HEAVY_MIN * 60) {
+      h.fired = true;
+      await save();
+      const kwh = (load * (updated - h.from)) / 3600 / 1000;
+      return sendMessage(env, `🔥 <b>Уже ${duration(updated - h.from)} велике споживання</b> — зараз ${load} Вт (з ${clock(h.from)})\n` +
+        `Це ≈ ${kwh.toFixed(1)} кВт·год. Якщо вдома нікого — перевірте обігрівач, бойлер чи праску.` +
+        (!gridOn && soc !== null ? `\n🔋 Світла немає, батарея ${soc}%.` : ""));
+    }
+  } else if (h && load < HEAVY_CALM_W) {
+    if (!h.calm) { h.calm = updated; return save(); }
+    if (updated - h.calm >= HEAVY_CALM_MIN * 60) { delete state.heavy; return save(); }
+  }
 }
 
 const batteryWh = (env) => Number(env.BATTERY_WH) || BATTERY_WH;

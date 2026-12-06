@@ -135,10 +135,10 @@ struct PowerFlowDiagram: View {
 
                 tile(Fmt.batterySymbol(live.soc), dim: live.soc == nil,
                      ring: live.soc == nil ? nil : Theme.soc(live.soc)).position(L.battery)
-                labels(live.soc.map { "\(Int($0))%" } ?? "—", "Батарея", big: true).position(L.below(L.battery))
+                labels("Батарея", batteryNote, tint: live.soc == nil ? Theme.critical : nil).position(L.below(L.battery))
 
                 tile("house.fill", dim: !gridOn && live.soc == nil).position(L.flat)
-                labels("Резерв", live.today?.consumptionKwh.map { "\(Fmt.number($0)) кВт·год сьогодні" } ?? "світло, розетки")
+                labels("Резерв", "світло, розетки")
                     .position(L.below(L.flat))
 
                 tile("rectangle.portrait.inset.filled", dim: false, ring: Theme.series, size: 60).position(L.inverter)
@@ -203,6 +203,18 @@ struct PowerFlowDiagram: View {
             .foregroundStyle(dim ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary))
             .frame(width: size, height: size)
             .modifier(GlassTile(stroke: ring))
+    }
+
+    /// What the battery card doesn't already say: how long it lasts, or when it is full.
+    private var batteryNote: String {
+        guard let soc = live.soc else { return "немає даних" }
+        let draw = live.drawW ?? live.batteryPower ?? 0
+        if soc >= 99 { return "повна" }
+        if draw < -20 {
+            return "повна через ≈ \(Fmt.short((100 - soc) / 100 * 11_800 / -draw * 3600))"
+        }
+        if draw > 20, let h = live.runtimeH { return "вистачить ≈ \(Fmt.short(h * 3600))" }
+        return "чекає"
     }
 
     private func labels(_ title: String, _ sub: String, tint: Color? = nil, big: Bool = false) -> some View {

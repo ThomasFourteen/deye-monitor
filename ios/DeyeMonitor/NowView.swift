@@ -58,7 +58,10 @@ struct NowView: View {
     private var header: some View {
         HStack(spacing: 10) {
             Button { arranging = true } label: {
-                Image(systemName: "square.grid.3x1.below.line.grid.1x2").font(.subheadline.weight(.semibold))
+                Label("Блоки", systemImage: "rectangle.stack")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(Color.primary.opacity(0.08)))
             }
             .tint(.secondary)
             .accessibilityLabel("Порядок блоків")
@@ -109,7 +112,10 @@ private struct Hero: View {
                 Text("останні дані о \(Fmt.time(u))").font(.display(40)).monospacedDigit()
                 Text("Схоже, у квартирі немає світла й інтернету").font(.subheadline).foregroundStyle(.secondary)
             } else if let since {
-                Text(since, style: .relative)
+                // minutes, not ticking seconds: calmer, and the minute is what matters here
+                TimelineView(.everyMinute) { ctx in
+                    Text(Fmt.duration(ctx.date.timeIntervalSince(since)))
+                }
                     .font(.display(64, .semibold))
                     .monospacedDigit()
                     .foregroundStyle(.primary)
@@ -120,7 +126,9 @@ private struct Hero: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 if state == .off, let end = schedule?.plannedEnd(since: since), end > .now {
-                    (Text("за графіком увімкнуть о \(Fmt.time(end)) · через ") + Text(end, style: .relative))
+                    TimelineView(.everyMinute) { ctx in
+                        Text("за графіком увімкнуть о \(Fmt.time(end)) · через \(Fmt.duration(end.timeIntervalSince(ctx.date)))")
+                    }
                         .font(.headline).monospacedDigit()
                 }
                 if state == .off, let end = schedule?.plannedEnd(since: since), end <= .now {

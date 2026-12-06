@@ -51,6 +51,12 @@ struct HourStat: Identifiable {
 /// the night-time background, and a table with every hour.
 struct HourlyConsumptionCard: View {
     let detail: DayDetail
+    /// Average load by local hour over the last 14 days (W ≈ Wh per hour), for the "typical" line.
+    var typical: [Double?]? = nil
+    var tariff: Double? = nil
+    /// Inside another card: no background or title of its own.
+    var embedded = false
+    var onSwipe: ((Int) -> Void)? = nil
     @State private var picked: Int?
     @State private var showTable = false
 
@@ -64,14 +70,27 @@ struct HourlyConsumptionCard: View {
         let top = known.sorted { $0.wh > $1.wh }.prefix(3)
         let night = known.filter { $0.hour < 6 }.compactMap(\.avgW)
         let base = night.isEmpty ? nil : night.sorted()[night.count / 2]
-        let maxWh = max(known.map(\.wh).max() ?? 0, 1)
+        let typ = (typical ?? []).count == 24 ? typical! : nil
+        let maxWh = max(known.map(\.wh).max() ?? 0, typ?.compactMap { $0 }.max() ?? 0, 1)
+        let gridTotal = known.reduce(0) { $0 + $1.gridWh }
+        // hours well above the usual for that hour (at least 300 Wh more and twice as much)
+        let unusual = known.filter { h in
+            guard let t = typ?[h.hour] else { return false }
+            return h.wh > max(2 * t, t + 300)
+        }
 
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                SectionLabel(text: "Споживання погодинно")
+                if !embedded { SectionLabel(text: "Споживання погодинно") }
                 Spacer()
                 legendDot("мережа", Theme.series)
                 legendDot("батарея", Theme.warning)
+                if typ != nil {
+                    HStack(spacing: 4) {
+                        Capsule().fill(Color.primary.opacity(0.55)).frame(width: 10, height: 2)
+                        Text("типово").font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
             }
 
             if known.isEmpty {
@@ -86,13 +105,24 @@ struct HourlyConsumptionCard: View {
                             .foregroundStyle(by: .value("Джерело", "батарея"))
                             .opacity(picked == nil || picked == h.hour ? 1 : 0.35)
                     }
-                    if let base {
+                    if let typ {
+                        ForEach(hs) { h in
+                            if let t = typ[h.hour] {
+                                LineMark(x: .value("Година", h.start.addingTimeInterval(1800)), y: .value("Вт·год", t),
+                                         series: .value("Лінія", "типово"))
+                                    .foregroundStyle(Color.primary.opacity(0.55))
+                                    .lineStyle(StrokeStyle(lineWidth: 1.5))
+                                    .interpolationMethod(.monotone)
+                            }
+                        }
+                    } else if let base {
                         RuleMark(y: .value("Фон", base))
                             .foregroundStyle(Color.primary.opacity(0.3))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     }
                 }
                 .chartForegroundStyleScale(["мережа": Theme.series, "батарея": Theme.warning])
+                .chartYScale(domain: 0...maxWh * 1.08)
                 .chartLegend(.hidden)
                 .chartXScale(domain: Date(timeIntervalSince1970: detail.start)...Date(timeIntervalSince1970: detail.start + 86400))
                 .chartXAxis {
@@ -117,6 +147,12 @@ struct HourlyConsumptionCard: View {
                                 guard (0..<24).contains(h), hs[h].hasData else { picked = nil; return }
                                 picked = picked == h ? nil : h      // no animation: recolouring bars in a Chart flickers
                             })
+                            .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { v in
+                                guard let onSwipe, abs(v.translation.width) > 2 * abs(v.translation.height),
+                                      abs(v.translation.width) > 50 else { return }
+                                picked = nil
+                                onSwipe(v.translation.width < 0 ? 1 : -1)
+                            })
                     }
                 }
                 .frame(height: 160)
@@ -125,14 +161,32 @@ struct HourlyConsumptionCard: View {
                 if let p = picked {
                     hourSummary(hs[p])
                 } else {
-                    Text("Торкнись години — деталі. Пунктир — фон уночі.")
+                    Text(typ != nil ? "Торкнись години — деталі. Лінія — звичне споживання за 2 тижні."
+                                    : "Торкнись години — деталі. Пунктир — фон уночі.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
 
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                    fact("За день", kwh(total), battery > 1 ? "\(Int((battery / max(total, 1) * 100).rounded())) % — з батареї" : "усе — з мережі")
+                    fact("За день", kwh(total), [
+                        battery > 1 ? "\(Int((battery / max(total, 1) * 100).rounded())) % з батареї" : "усе з мережі",
+                        tariff.map { "≈ \(uah(gridTotal * $0 / 1000))" },
+                    ].compactMap { $0 }.joined(separator: " · "))
                     fact("Фон уночі", base.map { "\(Int($0.rounded())) Вт" } ?? "—",
                          base.map { "≈ \(Fmt.number($0 * 24 / 1000, digits: 1)) кВт·год за добу" } ?? "00–06")
+                }
+
+                if !unusual.isEmpty {
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Theme.warning)
+                        Text("Незвично багато\n" + unusual.map { h in
+                            "\(String(format: "%02d–%02d", h.hour, (h.hour + 1) % 24)): \(wh(h.wh)) замість ≈ \(wh(typ?[h.hour] ?? 0))"
+                        }.joined(separator: "\n"))
+                            .font(.footnote)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Theme.warning.opacity(0.1)))
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -165,7 +219,7 @@ struct HourlyConsumptionCard: View {
                     .font(.caption2).foregroundStyle(.tertiary)
             }
         }
-        .glassCard()
+        .modifier(CardChrome(embedded: embedded))
     }
 
     // MARK: pieces
@@ -182,6 +236,8 @@ struct HourlyConsumptionCard: View {
                 "макс. \(Int(h.peakW.rounded())) Вт",
                 h.batteryWh >= 1 ? "з батареї \(wh(h.batteryWh))" : nil,
                 h.offMin >= 1 ? "без світла \(Int(h.offMin.rounded())) хв" : nil,
+                tariff.map { "≈ \(uah(h.gridWh * $0 / 1000))" },
+                (typical?.count == 24 ? typical?[h.hour] : nil).map { "зазвичай \(wh($0))" },
             ].compactMap { $0 }.joined(separator: " · "))
                 .font(.caption).foregroundStyle(.secondary).monospacedDigit()
         }
@@ -194,7 +250,7 @@ struct HourlyConsumptionCard: View {
             HStack {
                 Text("Година").frame(width: 56, alignment: .leading)
                 Spacer()
-                Text("сер.").frame(width: 52, alignment: .trailing)
+                Text(tariff != nil ? "₴" : "сер.").frame(width: 52, alignment: .trailing)
                 Text("макс.").frame(width: 56, alignment: .trailing)
                 Text("Вт·год").frame(width: 56, alignment: .trailing)
             }
@@ -215,7 +271,8 @@ struct HourlyConsumptionCard: View {
                         .clipShape(Capsule())
                     }
                     .frame(height: 5)
-                    Text(h.avgW.map { "\(Int($0.rounded()))" } ?? "—").frame(width: 52, alignment: .trailing)
+                    Text(!h.hasData ? "—" : tariff.map { Fmt.number(h.gridWh * $0 / 1000, digits: 2) }
+                         ?? h.avgW.map { "\(Int($0.rounded()))" } ?? "—").frame(width: 52, alignment: .trailing)
                     Text(h.hasData ? "\(Int(h.peakW.rounded()))" : "—").frame(width: 56, alignment: .trailing)
                     Text(h.hasData ? "\(Int(h.wh.rounded()))" : "—").frame(width: 56, alignment: .trailing)
                 }
@@ -249,5 +306,13 @@ struct HourlyConsumptionCard: View {
 
     private func range(_ h: HourStat) -> String { String(format: "%02d:00–%02d:00", h.hour, (h.hour + 1) % 24) }
     private func wh(_ v: Double) -> String { v >= 1000 ? kwh(v) : "\(Int(v.rounded())) Вт·год" }
+    private func uah(_ v: Double) -> String { v < 10 ? "\(Fmt.number(v, digits: 1)) ₴" : "\(Int(v.rounded())) ₴" }
     private func kwh(_ v: Double) -> String { "\(Fmt.number(v / 1000, digits: 2)) кВт·год" }
+}
+
+private struct CardChrome: ViewModifier {
+    let embedded: Bool
+    func body(content: Content) -> some View {
+        if embedded { content } else { content.glassCard() }
+    }
 }

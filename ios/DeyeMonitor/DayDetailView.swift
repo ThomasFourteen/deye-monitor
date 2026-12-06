@@ -7,6 +7,8 @@ struct DayDetailView: View {
     @State private var day: Date
     @State private var detail: DayDetail?
     @State private var status: Status = .loading
+    private let typical: [Double?]?
+    private let tariff: Double?
 
     private enum Status { case loading, ready, missing, failed(String) }
 
@@ -14,8 +16,10 @@ struct DayDetailView: View {
     private var today: Date { cal.startOfDay(for: .now) }
     private var earliest: Date { cal.date(byAdding: .day, value: -400, to: today) ?? today }
 
-    init(day: Date = .now) {
+    init(day: Date = .now, typical: [Double?]? = nil, tariff: Double? = nil) {
         _day = State(initialValue: Fmt.kyivCalendar.startOfDay(for: day))
+        self.typical = typical
+        self.tariff = tariff
     }
 
     var body: some View {
@@ -31,7 +35,7 @@ struct DayDetailView: View {
                     case .failed(let msg):
                         empty("Не вдалося завантажити", msg)
                     case .ready:
-                        if let d = detail { DayContent(detail: d) }
+                        if let d = detail { DayContent(detail: d, typical: typical, tariff: tariff) }
                     }
                 }
                 .padding(.horizontal, 20)
@@ -93,6 +97,8 @@ struct DayDetailView: View {
 
 private struct DayContent: View {
     let detail: DayDetail
+    let typical: [Double?]?
+    let tariff: Double?
 
     private var start: Date { Date(timeIntervalSince1970: detail.start) }
     private var end: Date { start.addingTimeInterval(86400) }
@@ -116,7 +122,7 @@ private struct DayContent: View {
                 tile("Напруга", range(t.vMin, t.vMax), "В", nil)
             }
 
-            HourlyConsumptionCard(detail: detail)
+            HourlyConsumptionCard(detail: detail, typical: typical, tariff: tariff)
 
             chartCard("Потужність", legend: [("Квартира", Theme.series), ("Мережа", Theme.good)]) {
                 Chart {

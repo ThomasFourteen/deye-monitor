@@ -10,7 +10,7 @@ struct HistoryView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Історія").font(.display(34, .bold)).padding(.top, 8)
                 if let stats = store.response?.data {
-                    StatsCard(rows: stats.daily ?? stats.daily30 ?? [])
+                    StatsCard(rows: stats.daily ?? stats.daily30 ?? [], typical: stats.insights?.hourlyW, tariff: stats.energy30?.tariff)
                     OutageList(outages: stats.outages ?? [])
                     if let acc = stats.schedule30 {
                         ScheduleAccuracyCard(acc: acc)

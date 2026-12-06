@@ -283,4 +283,20 @@ await tick({ v: 231 });                                  // schedule back: wait 
 yasno["9.1"].today = day(midnight, [], "EmergencyShutdowns");
 await tick({ v: 231 });                                  // ...and it flickered back
 assert.deepEqual(sent.slice(n0).filter((m) => /Екстрені|Графік/.test(m)), []);
+// a heater left on: one message after an hour above 1.5 kW, none for short bursts, again only after it calmed down
+{
+  const live = JSON.parse(kv.get("live")); delete live.heavy; kv.set("live", JSON.stringify(live));
+  const n1 = sent.length, t0 = T0 + 24 * 3600;
+  const at = async (min, load) => { Object.assign(deyeNow, { v: 231, load, t: t0 + min * 60 }); await run(1); };
+  await at(0, 2000); await at(30, 300); await at(31, 2000);          // a dip shorter than 10 min doesn't reset
+  await at(59, 2000);
+  assert.equal(sent.slice(n1).filter((m) => /велике споживання/.test(m)).length, 0);
+  await at(61, 2000);
+  assert.match(sent.slice(n1).find((m) => /велике споживання/.test(m)) || "", /велике споживання.*2000 Вт/);
+  await at(90, 2000);
+  await at(100, 300); await at(115, 300);                            // calm for 15 min: re-armed
+  await at(120, 2000); await at(150, 2000);
+  assert.equal(sent.slice(n1).filter((m) => /велике споживання/.test(m)).length, 1);
+  deyeNow.load = 300;
+}
 console.log("worker tests passed:", sent.length, "messages");

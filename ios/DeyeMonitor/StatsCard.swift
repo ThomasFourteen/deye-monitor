@@ -5,6 +5,8 @@ import SwiftUI
 /// tap a bar for its value and double-tap a day to open it.
 struct StatsCard: View {
     let rows: [DayRow]
+    var typical: [Double?]? = nil
+    var tariff: Double? = nil
 
     enum Scale: Int, CaseIterable, Identifiable {
         case day, week, month
@@ -217,14 +219,30 @@ struct StatsCard: View {
             .foregroundStyle(Theme.series)
 
             tiles(t)
-            chart
-            caption
+            if scale == .day, metric == .load, let d = details[Fmt.isoDay.string(from: current.start)] {
+                // the day's consumption in full: grid / battery by hour, the usual line, cost, busiest hours
+                HourlyConsumptionCard(detail: d, typical: typical, tariff: tariff, embedded: true, onSwipe: go)
+                    .id(d.date)
+                HStack {
+                    Spacer()
+                    Button("Графіки потужності й заряду") { showDetail = true }
+                        .font(.caption.weight(.semibold)).foregroundStyle(Theme.series)
+                }
+            } else {
+                chart
+                caption
+            }
         }
         .glassCard()
         .sensoryFeedback(.selection, trigger: scale)
         .sensoryFeedback(.selection, trigger: anchor)
-        .onChange(of: scale) { _, _ in picked = nil; anchor = clamp(anchor) }
-        .sheet(isPresented: $showDetail) { DayDetailView(day: current.start) }
+        .onChange(of: scale) { _, s in
+            picked = nil; anchor = clamp(anchor)
+            // a day opens on its consumption, unless it is the outages of a day that had them
+            if s == .day, metric != .load,
+               !(metric == .off && (byDate[Fmt.isoDay.string(from: anchor)]?.offMin ?? 0) > 0) { metric = .load }
+        }
+        .sheet(isPresented: $showDetail) { DayDetailView(day: current.start, typical: typical, tariff: tariff) }
         .task(id: scale == .day ? Fmt.isoDay.string(from: current.start) : "") { await loadDay() }
     }
 
