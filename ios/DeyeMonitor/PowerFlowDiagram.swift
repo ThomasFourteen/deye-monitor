@@ -2,9 +2,12 @@ import SwiftUI
 
 /// «Схема і потік енергії», drawn the way the flat is actually wired:
 ///
-///   Мережа ──●── Плита, кондиціонери (лише від мережі:, духовка, кондиціонери — інвертор їх не бачить)
+///   Мережа ──┐
 ///            │
 ///   Батарея ── Інвертор ── Резерв (світло, розетки, холодильник, роутер)
+///
+/// The stove, air conditioners and the rest are wired straight to the grid; the inverter can't measure them,
+/// so they aren't drawn (only mentioned behind ⓘ) until a CT clamp on the flat's input makes them visible.
 ///
 /// With the grid present the inverter passes it straight through to the reserve lines and only tops up the
 /// battery; without it the battery feeds the reserve lines and the rest of the flat is dark. Every live line
@@ -60,8 +63,8 @@ private extension PowerFlowCard {
         "Мережа заходить в інвертор, а з нього — на резервні лінії (світло, розетки, холодильник, роутер). " +
         "Поки світло є, інвертор пропускає мережу на квартиру напряму й лише заряджає батарею; без світла резервні " +
         "лінії живить батарея, а сам інвертор бере ще ≈ \(Int(selfUseW)) Вт.\n" +
-        "«Плита, кондиц.» — це плита, духовка, кондиціонери, теплі підлоги, бойлер і пральна: вони підключені до " +
-        "мережі в обхід інвертора, тому без світла не працюють, а скільки вони беруть, інвертор не бачить. " +
+        "Плиту, духовку, кондиціонери, теплі підлоги, бойлер і пральну на схемі не показано: вони підключені до " +
+        "мережі в обхід інвертора, без світла не працюють, а скільки беруть при світлі, інвертор не бачить. " +
         "Щоб це бачити, на загальний ввід треба поставити трансформатор струму (CT) інвертора.\n" +
         "Коли світло повертається, інвертор 1–5 хв перевіряє мережу і лише потім на неї перемикається."
     }
@@ -92,7 +95,6 @@ struct PowerFlowDiagram: View {
         guard gridOn else { return Flow(kind: .dead) }
         return gp > 5 ? Flow(kind: .moving, color: Theme.good, watts: gp) : Flow(kind: .powered)
     }
-    private var nonReserveFlow: Flow { gridOn ? Flow(kind: .powered) : Flow(kind: .dead) }
     private var loadFlow: Flow {
         load > 5 ? Flow(kind: .moving, color: gridOn && !switching ? Theme.good : Theme.warning, watts: load)
                  : Flow(kind: gridOn || live.soc != nil ? .powered : .dead)
@@ -112,13 +114,9 @@ struct PowerFlowDiagram: View {
                 TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { t in
                     let time = t.date.timeIntervalSinceReferenceDate
                     Canvas { ctx, _ in
-                        draw(&ctx, L.nonReservePath, nonReserveFlow, time)
                         draw(&ctx, L.gridPath, gridFlow, time)
                         draw(&ctx, L.loadPath, loadFlow, time)
                         draw(&ctx, L.batteryPath, batteryFlow, time)
-                        let j = L.junction
-                        ctx.fill(Path(ellipseIn: CGRect(x: j.x - 4, y: j.y - 4, width: 8, height: 8)),
-                                 with: .color(.primary.opacity(gridOn ? 0.4 : 0.2)))
                     }
                 }
 
@@ -129,9 +127,6 @@ struct PowerFlowDiagram: View {
                 tile("bolt.fill", dim: !gridOn, ring: gridOn ? Theme.good : Theme.critical).position(L.grid)
                 labels("Мережа", gridOn ? (live.voltage.map { "\(Int($0)) В" } ?? "є") : "немає",
                        tint: gridOn ? nil : Theme.critical).position(L.below(L.grid))
-
-                tile("stove.fill", dim: !gridOn).position(L.nonReserve)
-                labels("Плита, кондиц.", gridOn ? "лише від мережі" : "не працюють", tint: gridOn ? nil : Theme.critical).position(L.below(L.nonReserve))
 
                 tile(Fmt.batterySymbol(live.soc), dim: live.soc == nil,
                      ring: live.soc == nil ? nil : Theme.soc(live.soc)).position(L.battery)
@@ -234,27 +229,19 @@ private struct Layout {
     private let invHalf: CGFloat = 30
 
     var grid: CGPoint { CGPoint(x: size.width * 0.15, y: size.height * 0.19) }
-    var nonReserve: CGPoint { CGPoint(x: size.width * 0.85, y: grid.y) }
-    var junction: CGPoint { CGPoint(x: size.width * 0.5, y: grid.y) }
+    var corner: CGPoint { CGPoint(x: size.width * 0.5, y: grid.y) }
     var inverter: CGPoint { CGPoint(x: size.width * 0.5, y: size.height * 0.66) }
     var battery: CGPoint { CGPoint(x: size.width * 0.15, y: inverter.y) }
     var flat: CGPoint { CGPoint(x: size.width * 0.85, y: inverter.y) }
 
     func below(_ p: CGPoint, half h: CGFloat = 26) -> CGPoint { CGPoint(x: p.x, y: p.y + h + 20) }
 
-    /// grid → junction → down into the inverter's grid port.
+    /// grid → across → down into the inverter's grid port, with a rounded corner.
     var gridPath: Path {
         var p = Path()
         p.move(to: CGPoint(x: grid.x + half, y: grid.y))
-        p.addLine(to: junction)
-        p.addLine(to: CGPoint(x: junction.x, y: inverter.y - invHalf))
-        return p
-    }
-    /// junction → the circuits that bypass the inverter.
-    var nonReservePath: Path {
-        var p = Path()
-        p.move(to: junction)
-        p.addLine(to: CGPoint(x: nonReserve.x - half, y: nonReserve.y))
+        p.addArc(tangent1End: corner, tangent2End: CGPoint(x: corner.x, y: inverter.y), radius: 14)
+        p.addLine(to: CGPoint(x: corner.x, y: inverter.y - invHalf))
         return p
     }
     /// inverter → reserve circuits.
@@ -272,7 +259,7 @@ private struct Layout {
         return p
     }
 
-    var gridLabel: CGPoint { CGPoint(x: (grid.x + half + junction.x) / 2, y: grid.y - 17) }
+    var gridLabel: CGPoint { CGPoint(x: (grid.x + half + corner.x) / 2, y: grid.y - 17) }
     var loadLabel: CGPoint { CGPoint(x: (inverter.x + invHalf + flat.x - half) / 2, y: inverter.y - 17) }
     var batteryLabel: CGPoint { CGPoint(x: (battery.x + half + inverter.x - invHalf) / 2, y: inverter.y - 17) }
 }
