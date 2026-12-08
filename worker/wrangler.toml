@@ -14,11 +14,15 @@ workers_dev = true
 [vars]
 GITHUB_REPO = "ThomasFourteen/deye-monitor"
 DEYE_CLOUD_URL = "https://eu1-developer.deyecloud.com"
-# This installation: Deye SE-F5 Pro (5.12 kWh), 5 kW inverter, Shutdown 20 %.
+# This installation: SUN-6K-SG06LP1-EU-BM2 (nameplate: 6000 W rated, AC passthrough 11500 W / 50 A)
+# with one Deye SE-F5 Pro (5.12 kWh, at most 100 A), Shutdown 20 %.
 BATTERY_WH = "5120"
 CUTOFF_SOC = "20"
 SOC_ALERTS = "40,25"      # both above the shutdown level, so both can fire
+# Off-grid limit: the battery, not the inverter. 100 A x ~51 V is about 5 kW, below the inverter's 6 kW.
 OWNER_INVERTER_W = "5000"
+# On-grid limit: the inverter's passthrough from the nameplate. A smaller house breaker would trip first.
+OWNER_BYPASS_W = "11500"
 
 [[rules]]
 type = "Text"

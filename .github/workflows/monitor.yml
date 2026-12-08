@@ -70,9 +70,12 @@ jobs:
           # this installation: Deye SE-F5 Pro, 5.12 kWh; cut-off as set on the inverter (Shutdown 20 %)
           BATTERY_KWH: ${{ vars.BATTERY_KWH || '5.12' }}
           BATTERY_CUTOFF_SOC: ${{ vars.BATTERY_CUTOFF_SOC || '20' }}
-          # low-battery alerts above the shutdown level (15 % would never be reached), 5 kW inverter
+          # low-battery alerts above the shutdown level (15 % would never be reached)
           SOC_ALERTS: ${{ vars.SOC_ALERTS || '40,25' }}
+          # SUN-6K-SG06LP1-EU-BM2: off-grid the single SE-F5 Pro (100 A, about 5 kW) is the limit,
+          # on-grid the inverter's 11.5 kW passthrough (nameplate)
           INVERTER_W: ${{ vars.INVERTER_W || '5000' }}
+          BYPASS_W: ${{ vars.BYPASS_W || '11500' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # runs are 5–15 min apart, so alert on lost data a bit later than an always-on server
