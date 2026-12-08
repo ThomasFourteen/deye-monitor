@@ -344,6 +344,12 @@ async function heavyLoadAlert(env, state, save, { load, updated, gridOn, soc }) 
 }
 
 const batteryWh = (env) => Number(env.BATTERY_WH) || BATTERY_WH;
+/** The inverter's temperature: the hotter of its DC and AC sensors. Some models (SUN-5K-SG06LP1 among
+ *  them) have no DC sensor and report a constant −41 °C for it; anything at or below −40 °C is not a reading. */
+const inverterTemp = (num) => {
+  const real = [num("DC Temperature"), num("AC Temperature")].filter((t) => t !== null && t > -40);
+  return real.length ? Math.max(...real) : null;
+};
 // The owner's installation, set in wrangler.toml [vars]; the constants above stay the defaults (and what guests get).
 const ownNum = (env, key, fallback) => {
   const v = env.IS_GUEST ? NaN : Number(env[key]);
@@ -455,7 +461,7 @@ async function techAlerts(env, state, save, { gridOn, soc, updated, num }) {
       : `⚠️ <b>Навантаження ${kw} кВт</b> — близько до межі інвертора ${limit / 1000} кВт.\nВін може вимкнути живлення квартири. Вимкніть щось потужне (бойлер, духовку, обігрівач).`);
   }
   // 3) inverter heatsink too hot
-  const dc = num("DC Temperature");
+  const dc = inverterTemp(num);
   if (dc !== null && dc >= HOT_C && !state.hot) {
     state.hot = true;
     await save();
@@ -903,7 +909,7 @@ async function liveData(env) {
     gridOn, since, beyondDay, voltage, freq: num("GridFrequency"),
     gridPower: num("TotalGridPower"), load: num("TotalConsumptionPower"),
     soc, batteryPower, drawW, selfUseW: selfUse, runtimeH,
-    batteryTemp, inverterTemp: num("DC Temperature"),
+    batteryTemp, inverterTemp: inverterTemp(num),
     relay: p.GridRelayStatus || null,
     // detailed battery / energy points for the app's battery screen
     battery: {
