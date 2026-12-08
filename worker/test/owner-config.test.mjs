@@ -86,7 +86,7 @@ assert.equal(puts.filter((k) => k === "self_use_w").length, 1);
 assert.equal(kv.get("self_use_w"), "41");
 assert.equal(puts.filter((k) => k === "reports").length, 2);
 
-// SG06LP1 reports "DC Temperature" as a constant −41 °C (no such sensor): the AC sensor is the inverter's temperature
+// this SG06LP1 reports "DC Temperature" as a constant −41 °C (cause not established): the AC sensor is used instead
 reset();
 const statusText = async (env) => {
   const before = sent.length, tasks = [];
