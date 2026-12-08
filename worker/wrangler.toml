@@ -21,8 +21,9 @@ CUTOFF_SOC = "20"
 SOC_ALERTS = "40,25"      # both above the shutdown level, so both can fire
 # Off-grid limit: the battery, not the inverter. 100 A x ~51 V is about 5 kW, below the inverter's 6 kW.
 OWNER_INVERTER_W = "5000"
-# On-grid limit: the inverter's passthrough from the nameplate. A smaller house breaker would trip first.
-OWNER_BYPASS_W = "11500"
+# On-grid limit: the apartment's main breaker, ABB S191 B40 (40 A x 230 V = 9.2 kW). It is below the
+# inverter's own passthrough (nameplate 11500 W / 50 A) and below the ZUBR CV2-50 relay (50 A).
+OWNER_BYPASS_W = "9200"
 
 [[rules]]
 type = "Text"
