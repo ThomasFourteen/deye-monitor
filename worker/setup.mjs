@@ -18,10 +18,29 @@ const TRIES = 3;
 
 export const sha256hex = (text) => createHash("sha256").update(text, "utf8").digest("hex");
 
-/** "https://Name.sub.workers.dev/app" → "name.sub.workers.dev", or null when it is not a workers.dev host. */
-export function workerHost(input) {
+/** "https://Name.sub.workers.dev/app" → "name.sub.workers.dev", or null when it is not a workers.dev host.
+ *  A bare account subdomain ("sub.workers.dev") gets the worker's name in front: that is the worker's address. */
+export function workerHost(input, workerName = "") {
   const host = String(input || "").trim().toLowerCase().replace(/^https?:\/\//, "").split(/[/?#]/)[0];
-  return HOST_RE.test(host) ? host : null;
+  if (!HOST_RE.test(host)) return null;
+  return workerName && host.split(".").length === 3 ? `${workerName}.${host}` : host;
+}
+
+export function nameFromConfig(toml) {
+  const m = /^\s*name\s*=\s*"([^"]+)"/m.exec(toml || "");
+  return m ? m[1] : null;
+}
+
+/** The worker answers its own greeting at this host (a new workers.dev name can need a minute to appear). */
+async function workerAnswers(io, host) {
+  for (let i = 0; i < 6; i++) {
+    try {
+      const resp = await io.fetch(`https://${host}/`);
+      if (resp.status === 200 && (await resp.text()).includes("deye-monitor bot")) return true;
+    } catch { /* not resolvable yet */ }
+    if (i < 5) await (io.sleep || ((ms) => new Promise((r) => setTimeout(r, ms))))(5000);
+  }
+  return false;
 }
 
 export function repoFromConfig(toml) {
@@ -77,17 +96,23 @@ export async function setup(io) {
   }
 
   // ---- 1. worker
-  const host = await until(io, "1/6 · Адреса воркера (рядок https://….workers.dev з виводу wrangler deploy): ", {}, async (a) => {
-    const h = workerHost(a);
-    if (!h) throw new Error("Це не схоже на адресу виду назва.піддомен.workers.dev");
+  const finish = io.mode === "finish";  // only the address, the webhook and the GitHub hand-over again
+  const steps = finish ? 2 : 6;
+  const workerName = io.workerName || "deye-monitor-bot";
+  const host = await until(io, `1/${steps} · Адреса воркера (рядок https://${workerName}.….workers.dev з виводу wrangler deploy): `, {}, async (a) => {
+    const h = workerHost(a, workerName);
+    if (!h) throw new Error(`Це не схоже на адресу виду ${workerName}.піддомен.workers.dev`);
+    log(`  перевіряю https://${h} (до пів хвилини)…`);
+    if (!(await workerAnswers(io, h))) {
+      throw new Error(`За адресою https://${h} воркер не відповідає. Скопіюйте рядок точно як у виводі wrangler deploy: ` +
+        `https://${workerName}.ВАШ-ПІДДОМЕН.workers.dev`);
+    }
     return h;
   });
-  const ping = await json(f, `https://${host}/`);
-  log(ping.status === 200 ? "  ✓ воркер відповідає"
-    : "  ! воркер поки не відповідає (новий піддомен workers.dev може з'явитися за хвилину-дві) — продовжую");
+  log(`  ✓ воркер відповідає: https://${host}`);
 
   // ---- 2. Telegram
-  const token = await until(io, "2/6 · Токен бота від @BotFather: ", { hidden: true }, async (a) => {
+  const token = await until(io, `2/${steps} · Токен бота від @BotFather: `, { hidden: true }, async (a) => {
     if (!/^\d+:[\w-]{20,}$/.test(a)) throw new Error("Токен має вигляд 1234567890:AA… — скопіюйте його ще раз");
     const r = await tg(a, "getMe", {});
     if (!r.body || !r.body.ok) throw new Error(`Telegram не прийняв токен: ${(r.body && r.body.description) || r.error || r.status}`);
@@ -101,6 +126,7 @@ export async function setup(io) {
     return a;
   });
   log("  ✓ тестове повідомлення доставлено");
+  if (finish) return store(io, tg, { host, token, chat, repo: io.repo || "ThomasFourteen/deye-monitor", extra: [] });
 
   // ---- 3. Deye Cloud
   let deye = null;
@@ -175,18 +201,23 @@ export async function setup(io) {
   if (!group) log("  – без графіка YASNO");
   else log(groups ? `  ✓ група ${group} є в графіку YASNO` : `  ! не вдалося перевірити групу (YASNO не відповів) — зберігаю ${group} як є`);
 
-  // ---- 6. store
+  return store(io, tg, { host, token, chat, repo, extra: [
+    ["DEYE_CLOUD_APP_ID", deye.appId], ["DEYE_CLOUD_APP_SECRET", deye.appSecret], ["DEYE_CLOUD_EMAIL", deye.email],
+    ["DEYE_CLOUD_PASSWORD_SHA256", deye.pwHash], ["DEYE_CLOUD_DEVICE_SN", sn], ["GITHUB_TOKEN", ghToken],
+    ["GUEST_KEY", randomBytes(32).toString("hex")], ...(group ? [["YASNO_GROUP", group]] : []),
+  ] });
+}
+
+/** Store the secrets, point the bot at the worker and print what still has to go into GitHub. */
+async function store(io, tg, { host, token, chat, repo, extra }) {
+  const { log } = io;
   const cacheSecret = randomBytes(32).toString("hex");
   const webhookSecret = randomBytes(32).toString("hex");
   const secrets = [
     ["WORKER_HOST", host], ["TELEGRAM_BOT_TOKEN", token], ["TELEGRAM_CHAT_ID", chat],
-    ["TELEGRAM_WEBHOOK_SECRET", webhookSecret], ["DEYE_CLOUD_APP_ID", deye.appId],
-    ["DEYE_CLOUD_APP_SECRET", deye.appSecret], ["DEYE_CLOUD_EMAIL", deye.email],
-    ["DEYE_CLOUD_PASSWORD_SHA256", deye.pwHash], ["DEYE_CLOUD_DEVICE_SN", sn], ["GITHUB_TOKEN", ghToken],
-    ["CACHE_SECRET", cacheSecret], ["GUEST_KEY", randomBytes(32).toString("hex")],
-    ...(group ? [["YASNO_GROUP", group]] : []),
+    ["TELEGRAM_WEBHOOK_SECRET", webhookSecret], ["CACHE_SECRET", cacheSecret], ...extra,
   ];
-  log(`\n6/6 · Зберігаю ${secrets.length} секретів у Cloudflare (кожен кілька секунд)…`);
+  log(`\nЗберігаю ${secrets.length} секретів у Cloudflare (кожен кілька секунд)…`);
   for (const [i, [name, value]] of secrets.entries()) {
     const err = await io.putSecret(name, value);
     if (err) throw new Error(`Не вдалося зберегти ${name}: ${err}\nПеревірте, що ви в папці worker/ і виконали npx wrangler login та npx wrangler deploy.`);
@@ -268,9 +299,15 @@ const wranglerPutSecret = (name, value) => wrangler(["secret", "put", name], val
 const wranglerWorkerMissing = () => wrangler(["secret", "list"]);
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  let repo = null;
-  try { repo = repoFromConfig(readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8")); } catch { /* default */ }
+  let repo = null, workerName = null;
+  try {
+    const toml = readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8");
+    repo = repoFromConfig(toml); workerName = nameFromConfig(toml);
+  } catch { /* defaults */ }
+  // `node setup.mjs --finish`: the Deye and GitHub secrets are already stored; redo only the worker
+  // address, the Telegram webhook and the values for GitHub.
   setup({ ask: terminalAsk(), fetch: globalThis.fetch, putSecret: async (n, v) => wranglerPutSecret(n, v),
-          workerMissing: async () => wranglerWorkerMissing(), log: (line) => console.log(line), repo })
+          workerMissing: async () => wranglerWorkerMissing(), log: (line) => console.log(line), repo, workerName,
+          mode: process.argv.includes("--finish") ? "finish" : "full" })
     .catch((e) => { console.error(`\n✗ ${e.message}`); process.exit(1); });
 }
