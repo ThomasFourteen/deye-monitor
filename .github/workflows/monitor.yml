@@ -2,7 +2,7 @@ name: Deye monitor
 
 on:
   schedule:
-    - cron: "*/15 * * * *"  # fallback; the Cloudflare worker starts this every 5 min
+    - cron: "*/5 * * * *"  # GitHub often delays scheduled runs; a Cloudflare worker (stage 2) can start it too
   workflow_dispatch:
     inputs:
       command:
@@ -49,18 +49,27 @@ jobs:
           python -m deye_monitor once ${COMMAND:+--command "$COMMAND"}
         env:
           COMMAND: ${{ inputs.command }}
-          TELEGRAM_POLL: "0"
-          LIVE_ALERTS: worker
-          WORKER_URL: https://deye-monitor-bot.dzenplanning.workers.dev
+          # stage 1 (no Cloudflare worker): Python sends the alerts and answers bot commands.
+          # stage 2: set repo variables LIVE_ALERTS=worker, TELEGRAM_POLL=0 and WORKER_URL=<own worker>.
+          TELEGRAM_POLL: ${{ vars.TELEGRAM_POLL || '1' }}
+          LIVE_ALERTS: ${{ vars.LIVE_ALERTS || 'python' }}
+          # never the upstream author's worker: empty until an own worker exists
+          WORKER_URL: ${{ vars.WORKER_URL }}
           CACHE_SECRET: ${{ secrets.CACHE_SECRET }}
           DEYE_ENV_FILE: /dev/null
           DEYE_MODE: cloud
           DEYE_CLOUD_APP_ID: ${{ secrets.DEYE_CLOUD_APP_ID }}
           DEYE_CLOUD_APP_SECRET: ${{ secrets.DEYE_CLOUD_APP_SECRET }}
           DEYE_CLOUD_EMAIL: ${{ secrets.DEYE_CLOUD_EMAIL }}
+          # either the plain password (hashed in memory before it is sent) or its SHA-256
+          DEYE_CLOUD_PASSWORD: ${{ secrets.DEYE_CLOUD_PASSWORD }}
           DEYE_CLOUD_PASSWORD_SHA256: ${{ secrets.DEYE_CLOUD_PASSWORD_SHA256 }}
           DEYE_CLOUD_STATION_ID: ${{ secrets.DEYE_CLOUD_STATION_ID }}
           DEYE_CLOUD_DEVICE_SN: ${{ secrets.DEYE_CLOUD_DEVICE_SN }}
+          DEYE_CLOUD_GRID_VOLTAGE_KEY: ${{ vars.DEYE_CLOUD_GRID_VOLTAGE_KEY }}
+          # this installation: Deye SE-F5 Pro, 5.12 kWh; cut-off as set on the inverter (Shutdown %)
+          BATTERY_KWH: ${{ vars.BATTERY_KWH || '5.12' }}
+          BATTERY_CUTOFF_SOC: ${{ vars.BATTERY_CUTOFF_SOC || '10' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # runs are 5–15 min apart, so alert on lost data a bit later than an always-on server
