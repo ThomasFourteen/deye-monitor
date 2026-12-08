@@ -1,0 +1,22 @@
+name: Telegram check
+
+# Manual, one-off: is the bot token valid, can the bot write to the configured chat, and do the
+# pending messages come from that chat? Prints verdicts only (no token, ids, names or texts).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check token, chat id and delivery
+        run: python3 .github/scripts/telegram_check.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
