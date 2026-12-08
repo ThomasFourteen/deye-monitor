@@ -31,6 +31,9 @@ crons = ["* * * * *"]  # live alerts every minute; GitHub workflow every 5th; gu
 # No SELF service binding here: a worker cannot bind to itself before its first deploy, and without
 # the binding guests' checks simply run inline (there are no guests in this installation).
 
-# No id: `wrangler deploy` creates the namespace in your own account on the first deploy and keeps it linked.
+# The namespace "deye-monitor-bot-kv" that wrangler created in the owner's account on the first deploy
+# attempt (the worker upload itself failed then, so wrangler could not link it by itself afterwards).
+# The id only names the namespace; it gives no access without the Cloudflare account.
 [[kv_namespaces]]
 binding = "KV"
+id = "09a0371eb2844e2b9c789d294730d224"
