@@ -2,7 +2,7 @@ name: Deye monitor
 
 on:
   schedule:
-    - cron: "*/5 * * * *"  # GitHub often delays scheduled runs; a Cloudflare worker (stage 2) can start it too
+    - cron: "*/30 * * * *"  # fallback only: the Cloudflare worker starts this workflow every 5 minutes
   workflow_dispatch:
     inputs:
       command:
@@ -70,6 +70,9 @@ jobs:
           # this installation: Deye SE-F5 Pro, 5.12 kWh; cut-off as set on the inverter (Shutdown 20 %)
           BATTERY_KWH: ${{ vars.BATTERY_KWH || '5.12' }}
           BATTERY_CUTOFF_SOC: ${{ vars.BATTERY_CUTOFF_SOC || '20' }}
+          # low-battery alerts above the shutdown level (15 % would never be reached), 5 kW inverter
+          SOC_ALERTS: ${{ vars.SOC_ALERTS || '40,25' }}
+          INVERTER_W: ${{ vars.INVERTER_W || '5000' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # runs are 5–15 min apart, so alert on lost data a bit later than an always-on server

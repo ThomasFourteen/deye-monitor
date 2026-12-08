@@ -57,15 +57,30 @@ def main(env=os.environ, call=call, out=print):
         return 1
     out("Chat id: digits only, OK")
 
+    worker_mode = env.get("LIVE_ALERTS", "").strip().lower() == "worker"
     hook = call(token, "getWebhookInfo")
-    if hook.get("ok") and (hook.get("result") or {}).get("url"):
+    hooked = bool(hook.get("ok") and (hook.get("result") or {}).get("url"))
+    if hooked and worker_mode:
+        info = hook.get("result") or {}
+        out("Webhook: set, OK (the Cloudflare worker receives the commands)")
+        if info.get("last_error_message"):  # Telegram's own text about the last failed delivery
+            out(f"-> Telegram could not deliver to the worker: {info.get('last_error_message')}")
+            problems += 1
+        out(f"Pending messages: {info.get('pending_update_count', 0)} waiting for the worker")
+    elif hooked:
         out("Webhook: SET - the bot cannot read commands by polling while a webhook is set")
+        out("-> set the repository variables LIVE_ALERTS=worker and TELEGRAM_POLL=0")
         problems += 1
     else:
         out("Webhook: not set, OK")
+        if worker_mode:
+            out("-> LIVE_ALERTS=worker but no webhook: nobody answers commands; run worker/setup.mjs")
+            problems += 1
 
-    upd = call(token, "getUpdates", timeout=0, allowed_updates=["message"])
-    if upd.get("ok"):
+    upd = {"ok": None} if hooked else call(token, "getUpdates", timeout=0, allowed_updates=["message"])
+    if hooked:
+        pass
+    elif upd.get("ok"):
         mine = other = commands = plain = 0
         strangers = []  # private chats that wrote to the bot but are not the configured one
         for u in upd.get("result") or []:

@@ -3,16 +3,22 @@
 # DEYE_CLOUD_APP_ID, DEYE_CLOUD_APP_SECRET, DEYE_CLOUD_EMAIL, DEYE_CLOUD_PASSWORD_SHA256,
 # DEYE_CLOUD_DEVICE_SN, GITHUB_TOKEN (fine-grained, Actions: read & write on this repo only),
 # CACHE_SECRET (same value as the GitHub secret; lets the workflow upload pre-rendered reports),
-# GUEST_KEY (random; encrypts guests' Deye password hashes in KV).
+# GUEST_KEY (random; encrypts guests' Deye password hashes in KV),
+# WORKER_HOST (this worker's host, e.g. deye-monitor-bot.<subdomain>.workers.dev), YASNO_GROUP (e.g. "12.1").
+# `node setup.mjs` asks for the values, checks them and stores all of these secrets.
 name = "deye-monitor-bot"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 workers_dev = true
 
 [vars]
-GITHUB_REPO = "olddzen/deye-monitor"
+GITHUB_REPO = "ThomasFourteen/deye-monitor"
 DEYE_CLOUD_URL = "https://eu1-developer.deyecloud.com"
-WORKER_HOST = "deye-monitor-bot.dzenplanning.workers.dev"
+# This installation: Deye SE-F5 Pro (5.12 kWh), 5 kW inverter, Shutdown 20 %.
+BATTERY_WH = "5120"
+CUTOFF_SOC = "20"
+SOC_ALERTS = "40,25"      # both above the shutdown level, so both can fire
+OWNER_INVERTER_W = "5000"
 
 [[rules]]
 type = "Text"
@@ -20,13 +26,11 @@ globs = ["**/*.html"]
 fallthrough = true
 
 [triggers]
-crons = ["* * * * *"]  # live alerts every minute; GitHub workflow every 5th; guests every 2nd (via SELF)
+crons = ["* * * * *"]  # live alerts every minute; GitHub workflow every 5th; guests every 2nd
 
-# the worker calls itself so guests' checks run in their own request, with their own CPU/subrequest limits
-[[services]]
-binding = "SELF"
-service = "deye-monitor-bot"
+# No SELF service binding here: a worker cannot bind to itself before its first deploy, and without
+# the binding guests' checks simply run inline (there are no guests in this installation).
 
+# No id: `wrangler deploy` creates the namespace in your own account on the first deploy and keeps it linked.
 [[kv_namespaces]]
 binding = "KV"
-id = "0005a6019bdb432abaace08971756028"

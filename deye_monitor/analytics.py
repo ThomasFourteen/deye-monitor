@@ -1,6 +1,7 @@
 """Statistics over 5-minute points, outages and Deye alerts. Pure functions, no I/O."""
 from __future__ import annotations
 
+import os
 import statistics
 from collections import Counter
 from dataclasses import dataclass, field
@@ -406,8 +407,17 @@ def schedule_accuracy(slots: Sequence[Tuple[float, float]], outages: Sequence[Ou
 
 
 # ---------------- real battery drain & power peaks ----------------
-INVERTER_W = 6000.0   # what the inverter can give from the battery
-BYPASS_W = 8000.0     # roughly what its grid relay passes through (35 A)
+def _watts(name: str, default: float) -> float:
+    """A power limit from the environment (set in the workflow); anything unusable falls back to the default."""
+    try:
+        value = float(os.environ.get(name, "") or default)
+    except ValueError:
+        return default
+    return value if value > 0 else default
+
+
+INVERTER_W = _watts("INVERTER_W", 6000.0)   # what the inverter can give from the battery
+BYPASS_W = _watts("BYPASS_W", 8000.0)       # roughly what its grid relay passes through (35 A)
 NEAR_LIMIT = 0.85
 
 
