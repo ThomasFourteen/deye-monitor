@@ -9,7 +9,7 @@ const KV = {
   async get(k, type) { const v = kv.get(k); return v === undefined ? null : type === "json" ? JSON.parse(v) : v; },
   async put(k, v) { kv.set(k, v); puts.push(k); }, async delete(k) { kv.delete(k); },
 };
-let deyeNow = { v: 230, soc: 90, t: 0, load: 300 }, sent = [];
+let deyeNow = { v: 230, soc: 90, t: 0, load: 300, dcT: null, acT: null }, sent = [];
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
   const json = (o) => new Response(JSON.stringify(o));
@@ -17,7 +17,9 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.includes("/device/latest")) return json({ success: true, deviceDataList: [{ collectionTime: deyeNow.t, dataList: [
     { key: "GridVoltageL1L2", value: String(deyeNow.v) }, { key: "SOC", value: String(deyeNow.soc) },
     { key: "Temperature- Battery", value: "22" }, { key: "BatteryPower", value: "0" },
-    { key: "TotalConsumptionPower", value: String(deyeNow.load) }] }] });
+    { key: "TotalConsumptionPower", value: String(deyeNow.load) },
+    ...(deyeNow.dcT === null ? [] : [{ key: "DC Temperature", value: String(deyeNow.dcT) }]),
+    ...(deyeNow.acT === null ? [] : [{ key: "AC Temperature", value: String(deyeNow.acT) }])] }] });
   if (url.includes("/device/alertList")) return json({ success: true, alertList: [] });
   if (url.includes("/sendMessage")) { sent.push(JSON.parse(init.body).text); return json({ ok: true }); }
   if (url.includes("/dispatches")) return new Response(null, { status: 204 });
@@ -32,7 +34,7 @@ const tick = async (env, patch) => {
   await worker.scheduled({ scheduledTime: Date.UTC(2026, 0, 1, 0, 1) }, env, { waitUntil: (p) => tasks.push(p) });
   await Promise.all(tasks);
 };
-const reset = () => { kv.clear(); sent = []; deyeNow = { v: 230, soc: 90, t: 0, load: 300 }; };
+const reset = () => { kv.clear(); sent = []; deyeNow = { v: 230, soc: 90, t: 0, load: 300, dcT: null, acT: null }; };
 
 // 5.12 kWh down to 20 %: (90 − 20) % × 5120 Wh / (300 W + 35 W the inverter uses itself) = 10 h 42 min
 await tick(own, {});
@@ -83,5 +85,34 @@ assert.equal((await upload()).status, 200);
 assert.equal(puts.filter((k) => k === "self_use_w").length, 1);
 assert.equal(kv.get("self_use_w"), "41");
 assert.equal(puts.filter((k) => k === "reports").length, 2);
+
+// SG06LP1 reports "DC Temperature" as a constant −41 °C (no such sensor): the AC sensor is the inverter's temperature
+reset();
+const statusText = async (env) => {
+  const before = sent.length, tasks = [];
+  const r = await worker.fetch(new Request("https://w/telegram", { method: "POST",
+    headers: { "X-Telegram-Bot-Api-Secret-Token": "hook" },
+    body: JSON.stringify({ message: { chat: { id: 1 }, text: "/status" } }) }), env, { waitUntil: (p) => tasks.push(p) });
+  assert.equal(r.status, 200);
+  await Promise.all(tasks);
+  return sent.slice(before).join("\n");
+};
+const hooked = { ...own, TELEGRAM_WEBHOOK_SECRET: "hook" };
+await tick(hooked, { dcT: -41, acT: 36.2 });
+let text = await statusText(hooked);
+assert.match(text, /інвертор 36 °C/);
+assert.ok(!text.includes("-41") && !text.includes("−41"), text);
+// the overheat alert follows the sensor that exists
+await tick(hooked, { dcT: -41, acT: 91 });
+assert.ok(sent.some((m) => /Інвертор нагрівся до 91°/.test(m)), sent.join("\n---\n"));
+// both sensors real: the hotter one counts, as before for models that have both
+reset();
+await tick(hooked, { dcT: 48, acT: 41 });
+assert.match(await statusText(hooked), /інвертор 48 °C/);
+// no usable sensor: no temperature line and no alert
+reset();
+await tick(hooked, { dcT: -41, acT: null });
+text = await statusText(hooked);
+assert.ok(!/інвертор -?\d/.test(text), text);
 
 console.log("owner config tests passed");
