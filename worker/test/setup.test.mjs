@@ -120,4 +120,22 @@ const happy = ["https://deye-monitor-bot.val.workers.dev", TOKEN, "42", "app1", 
   assert.match(w.lines.join("\n"), /не вдалося перевірити групу/);
 }
 
+// ---- a worker that was never deployed is reported before a single question is asked
+{
+  const w = world();
+  let asked = 0;
+  const io = { ...w.io([...happy]), workerMissing: async () => "workers.api.error.script_not_found [code: 10007]" };
+  const ask = io.ask; io.ask = async (...a) => { asked++; return ask(...a); };
+  await assert.rejects(setup(io), /ще не опубліковано[\s\S]*npx wrangler deploy[\s\S]*10007/);
+  assert.equal(asked, 0);
+  assert.equal(w.put.length, 0);
+  assert.equal(w.calls.length, 0);
+}
+{
+  const w = world();
+  const out = await setup({ ...w.io([...happy]), workerMissing: async () => "" });
+  assert.equal(out.secrets.length, 13);
+  assert.match(w.lines.join("\n"), /воркер знайдено/);
+}
+
 console.log("setup tests passed");

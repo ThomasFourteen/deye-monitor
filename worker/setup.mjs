@@ -63,6 +63,19 @@ export async function setup(io) {
   log("Налаштування воркера Cloudflare для deye-monitor.");
   log("Кожне значення перевіряється одразу. Секрети зберігаються лише у вашому акаунті Cloudflare.\n");
 
+  // ---- 0. the worker must already be deployed: checked before anything is typed in
+  if (io.workerMissing) {
+    log("Перевіряю, що воркер уже опубліковано у вашому акаунті Cloudflare…");
+    const why = await io.workerMissing();
+    if (why) {
+      throw new Error("Воркер deye-monitor-bot ще не опубліковано (або wrangler не увійшов в акаунт), тому секрети нікуди зберігати.\n" +
+        "Виконайте в цій папці:  npx wrangler login   (якщо ще не входили), потім  npx wrangler deploy\n" +
+        "і дочекайтесь рядка з адресою https://deye-monitor-bot.….workers.dev. Потім знову: node setup.mjs\n" +
+        `(відповідь wrangler: ${why})`);
+    }
+    log("  ✓ воркер знайдено\n");
+  }
+
   // ---- 1. worker
   const host = await until(io, "1/6 · Адреса воркера (рядок https://….workers.dev з виводу wrangler deploy): ", {}, async (a) => {
     const h = workerHost(a);
@@ -240,19 +253,24 @@ function terminalAsk() {
   });
 }
 
-/** Store one worker secret through wrangler (value on stdin, never on the command line). "" = ok. */
-function wranglerPutSecret(name, value) {
-  const r = spawnSync("npx", ["--yes", "wrangler", "secret", "put", name],
-                      { input: value, encoding: "utf8", shell: process.platform === "win32" });
+/** Run wrangler without a terminal; "" = ok, otherwise the last lines it printed. */
+function wrangler(args, input = "") {
+  const r = spawnSync("npx", ["--yes", "wrangler", ...args], { input, encoding: "utf8", shell: process.platform === "win32" });
   if (r.status === 0) return "";
-  const out = `${r.stderr || ""}${r.stdout || ""}`.replace(/\x1b\[[0-9;]*m/g, "").trim().split("\n").filter(Boolean);
-  return out.slice(-3).join(" | ") || (r.error && r.error.message) || `код ${r.status}`;
+  const out = `${r.stdout || ""}${r.stderr || ""}`.replace(/\x1b\[[0-9;]*m/g, "").trim().split("\n").map((l) => l.trim()).filter(Boolean);
+  return out.slice(-6).join(" | ") || (r.error && r.error.message) || `код ${r.status}`;
 }
+
+/** Store one worker secret through wrangler (value on stdin, never on the command line). "" = ok. */
+const wranglerPutSecret = (name, value) => wrangler(["secret", "put", name], value);
+
+/** "" when the worker from wrangler.toml exists in the logged-in account (listing its secrets works). */
+const wranglerWorkerMissing = () => wrangler(["secret", "list"]);
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   let repo = null;
   try { repo = repoFromConfig(readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8")); } catch { /* default */ }
   setup({ ask: terminalAsk(), fetch: globalThis.fetch, putSecret: async (n, v) => wranglerPutSecret(n, v),
-          log: (line) => console.log(line), repo })
+          workerMissing: async () => wranglerWorkerMissing(), log: (line) => console.log(line), repo })
     .catch((e) => { console.error(`\n✗ ${e.message}`); process.exit(1); });
 }
