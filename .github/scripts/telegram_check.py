@@ -67,9 +67,11 @@ def main(env=os.environ, call=call, out=print):
     upd = call(token, "getUpdates", timeout=0, allowed_updates=["message"])
     if upd.get("ok"):
         mine = other = commands = plain = 0
+        strangers = []  # private chats that wrote to the bot but are not the configured one
         for u in upd.get("result") or []:
             msg = u.get("message") or {}
-            if str((msg.get("chat") or {}).get("id")) == chat:
+            sender = msg.get("chat") or {}
+            if str(sender.get("id")) == chat:
                 mine += 1
                 if str(msg.get("text") or "").startswith("/"):
                     commands += 1
@@ -77,11 +79,21 @@ def main(env=os.environ, call=call, out=print):
                     plain += 1
             else:
                 other += 1
+                if sender.get("type") == "private" and sender.get("id") not in strangers:
+                    strangers.append(sender.get("id"))
         out(f"Pending messages: {mine} from the configured chat "
             f"({commands} commands starting with '/', {plain} other), {other} from OTHER chats")
         if other and not mine:
             out("-> messages arrive from a chat whose id differs from TELEGRAM_CHAT_ID: the id is wrong")
             problems += 1
+            # the right id goes to that person in Telegram, never to this public log
+            told = 0
+            for sid in strangers[:3]:
+                r = call(token, "sendMessage", chat_id=sid, parse_mode="HTML",
+                         text=f"Ваш chat id: <code>{sid}</code>\n"
+                              "Впишіть це число в секрет TELEGRAM_CHAT_ID (тільки цифри).")
+                told += bool(r.get("ok"))
+            out(f"-> the correct id was sent in Telegram to {told} chat(s) that wrote to the bot")
         if plain and not commands:
             out("-> the bot only answers commands that start with a slash, e.g. /status")
     else:
