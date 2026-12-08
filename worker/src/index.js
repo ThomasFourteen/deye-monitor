@@ -344,8 +344,10 @@ async function heavyLoadAlert(env, state, save, { load, updated, gridOn, soc }) 
 }
 
 const batteryWh = (env) => Number(env.BATTERY_WH) || BATTERY_WH;
-/** The inverter's temperature: the hotter of its DC and AC sensors. Some models (SUN-5K-SG06LP1 among
- *  them) have no DC sensor and report a constant −41 °C for it; anything at or below −40 °C is not a reading. */
+/** The inverter's temperature: the hotter of its DC (DC-DC stage) and AC sensors. Anything at or below
+ *  −40 °C is not a reading: this installation's SUN-5K-SG06LP1 reports "DC Temperature" as a constant
+ *  −41 °C in Deye Cloud. Why is not established (the manual of this family shows a DC-T value on the
+ *  inverter's own screen, so it may be an unreported or a faulty sensor): compare with that screen. */
 const inverterTemp = (num) => {
   const real = [num("DC Temperature"), num("AC Temperature")].filter((t) => t !== null && t > -40);
   return real.length ? Math.max(...real) : null;
