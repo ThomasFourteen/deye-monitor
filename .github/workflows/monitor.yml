@@ -67,9 +67,9 @@ jobs:
           DEYE_CLOUD_STATION_ID: ${{ secrets.DEYE_CLOUD_STATION_ID }}
           DEYE_CLOUD_DEVICE_SN: ${{ secrets.DEYE_CLOUD_DEVICE_SN }}
           DEYE_CLOUD_GRID_VOLTAGE_KEY: ${{ vars.DEYE_CLOUD_GRID_VOLTAGE_KEY }}
-          # this installation: Deye SE-F5 Pro, 5.12 kWh; cut-off as set on the inverter (Shutdown %)
+          # this installation: Deye SE-F5 Pro, 5.12 kWh; cut-off as set on the inverter (Shutdown 20 %)
           BATTERY_KWH: ${{ vars.BATTERY_KWH || '5.12' }}
-          BATTERY_CUTOFF_SOC: ${{ vars.BATTERY_CUTOFF_SOC || '10' }}
+          BATTERY_CUTOFF_SOC: ${{ vars.BATTERY_CUTOFF_SOC || '20' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # runs are 5–15 min apart, so alert on lost data a bit later than an always-on server
