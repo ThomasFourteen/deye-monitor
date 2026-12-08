@@ -76,7 +76,7 @@ export default {
       await env.KV.put("reports", body);
       // the live checks need one number from it every minute: keep it apart (no 200 KB parse per minute)
       const m = /"self_use_w":\s*(\d+(?:\.\d+)?)/.exec(body);
-      if (m) await env.KV.put("self_use_w", m[1]);
+      if (m && (await env.KV.get("self_use_w")) !== m[1]) await env.KV.put("self_use_w", m[1]);  // free plan: 1000 writes a day
       return new Response("stored");
     }
     if (request.method === "POST" && url.pathname === "/cache/days") {
@@ -236,7 +236,7 @@ async function liveCheck(env) {
 
   const voltage = num(gridVKey(env));
   if (voltage === null) return;
-  const wh = batteryWh(env);
+  const wh = batteryWh(env), cutoff = cutoffSoc(env), levels = socAlerts(env);
   const gridOn = voltage >= GRID_MIN_V;
   const { soc } = readBattery(num);
   const load = num("TotalConsumptionPower");
@@ -255,7 +255,7 @@ async function liveCheck(env) {
       text = `💡 <b>Світло дали</b> о ${clock(updated)}` + (was ? `\nНе було: <b>${was}</b>` : "") +
         `\n🔋 Батарея: ${socText}` + outageSummary(state, soc, wh) + (await planDiff(env, state.since, updated));
     } else {
-      const h = runtimeHours(soc, (load || 0) + selfUse, wh);
+      const h = runtimeHours(soc, (load || 0) + selfUse, wh, cutoff);
       text = `🔌 <b>Світло вимкнули</b> о ${clock(updated)}` + (await offContext(env, updated)) + (was ? `\nБуло: ${was}` : "") +
         `\n🔋 Батарея: ${socText} · навантаження ${load ?? "?"} Вт` +
         (h !== null ? `\n⏳ Вистачить ≈ ${duration(h * 3600)} (до ~${clock(updated + h * 3600)})` +
@@ -272,20 +272,20 @@ async function liveCheck(env) {
 
   if (!gridOn && soc !== null) {
     const fired = state.socFired || [];
-    const crossed = SOC_ALERTS.filter((l) => soc <= l && !fired.includes(l));
+    const crossed = levels.filter((l) => soc <= l && !fired.includes(l));
     if (crossed.length) {
       const lowest = Math.min(...crossed);
-      const hours = runtimeHours(soc, offGridDraw, wh);
+      const hours = runtimeHours(soc, offGridDraw, wh, cutoff);
       await sendMessage(env, `🪫 Батарея ${soc}% (поріг ${lowest}%)` +
         (hours !== null ? `\nВистачить приблизно на ${duration(hours * 3600)} (до ~${clock(updated + hours * 3600)})` : ""));
-      state.socFired = fired.concat(SOC_ALERTS.filter((x) => x >= lowest && !fired.includes(x)));
+      state.socFired = fired.concat(levels.filter((x) => x >= lowest && !fired.includes(x)));
       await save();
     }
   }
 
   // last hour of battery during an outage: one heads-up with what to switch off
   if (!gridOn && soc !== null && !state.etaFired) {
-    const h = runtimeHours(soc, offGridDraw, wh);
+    const h = runtimeHours(soc, offGridDraw, wh, cutoff);
     if (h !== null && h <= 1) {
       state.etaFired = true;
       await save();
@@ -344,10 +344,24 @@ async function heavyLoadAlert(env, state, save, { load, updated, gridOn, soc }) 
 }
 
 const batteryWh = (env) => Number(env.BATTERY_WH) || BATTERY_WH;
+// The owner's installation, set in wrangler.toml [vars]; the constants above stay the defaults (and what guests get).
+const ownNum = (env, key, fallback) => {
+  const v = env.IS_GUEST ? NaN : Number(env[key]);
+  return Number.isFinite(v) && v > 0 ? v : fallback;
+};
+/** SOC at which the inverter shuts down (its Shutdown setting): runtime is counted down to it. */
+const cutoffSoc = (env) => ownNum(env, "CUTOFF_SOC", CUTOFF_SOC);
+/** Low-battery alert levels, high → low, e.g. SOC_ALERTS = "40,25". */
+const socAlerts = (env) => {
+  const list = env.IS_GUEST ? [] : String(env.SOC_ALERTS || "").split(",").map((x) => Number(x.trim()))
+    .filter((x) => Number.isFinite(x) && x > 0 && x < 100);
+  return list.length ? list.sort((a, b) => b - a) : SOC_ALERTS;
+};
 const gridVKey = (env) => env.GRID_V_KEY || "GridVoltageL1L2";
 /** Power limits: the owner's are known; a guest's inverter is whatever they picked (0 = unknown). */
 const limits = (env) => (env.IS_GUEST ? { inverterW: Number(env.INVERTER_W) || 0, bypassW: 0 }
-                                      : { inverterW: INVERTER_W, bypassW: BYPASS_W });
+                                      : { inverterW: ownNum(env, "OWNER_INVERTER_W", INVERTER_W),
+                                          bypassW: ownNum(env, "OWNER_BYPASS_W", BYPASS_W) });
 
 /** The inverter's own off-grid draw, measured by the workflow from real SOC drops (median). */
 async function selfUseW(env) {
@@ -470,9 +484,9 @@ async function appExpiryReminder(env) {
 }
 
 /** Hours until the cut-off at a given draw in watts, or null when unknown / not discharging. */
-function runtimeHours(soc, watts, wh = BATTERY_WH) {
+function runtimeHours(soc, watts, wh = BATTERY_WH, cutoff = CUTOFF_SOC) {
   if (soc === null || soc === undefined || !(watts > 50)) return null;
-  return Math.max(0, ((soc - CUTOFF_SOC) / 100) * wh / watts);
+  return Math.max(0, ((soc - cutoff) / 100) * wh / watts);
 }
 
 async function checkDeyeAlerts(env, sn, nowSec) {
@@ -835,7 +849,7 @@ async function scheduleAlerts(env, state, save, ctx) {
     state.schedReminded = remindKey;
     await save();
     const outageH = (next[1] - next[0]) / 60;
-    const h = runtimeHours(soc, drawW, batteryWh(env));
+    const h = runtimeHours(soc, drawW, batteryWh(env), cutoffSoc(env));
     let battery = "";
     if (soc !== null) {
       battery = `\n🔋 Батарея ${soc}%` + (h === null ? "" : h >= outageH
@@ -882,7 +896,7 @@ async function liveData(env) {
   // off-grid the battery really gives the flat's load plus the inverter's own use (the power reading is noisy)
   const selfUse = await selfUseW(env);
   const drawW = bmsSilent ? null : gridOn ? batteryPower : Math.max(batteryPower, (num("TotalConsumptionPower") || 0) + selfUse);
-  const runtimeH = runtimeHours(soc, drawW, batteryWh(env));
+  const runtimeH = runtimeHours(soc, drawW, batteryWh(env), cutoffSoc(env));
   return {
     limits: limits(env), batteryWh: batteryWh(env),
     now: nowSec, updated, sampleS, stale: !updated || nowSec - updated > STALE_MIN * 60,
