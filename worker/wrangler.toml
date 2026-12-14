@@ -26,7 +26,8 @@ OWNER_INVERTER_W = "5000"
 OWNER_BYPASS_W = "9200"
 # Guests (other households connected through /invite) share one setting: their inverters' Shutdown
 # level and matching alert levels. Without these two lines guests get the code defaults (10 %, 30/15 %).
-GUEST_CUTOFF_SOC = "20"
+# 15 % is the Batt Shutdown read from the only guest inverter on 2026-12-14 (Low 20 %, Restart 40 %).
+GUEST_CUTOFF_SOC = "15"
 GUEST_SOC_ALERTS = "40,25"
 
 [[rules]]
