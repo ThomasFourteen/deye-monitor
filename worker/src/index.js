@@ -352,16 +352,19 @@ const inverterTemp = (num) => {
   const real = [num("DC Temperature"), num("AC Temperature")].filter((t) => t !== null && t > -40);
   return real.length ? Math.max(...real) : null;
 };
-// The owner's installation, set in wrangler.toml [vars]; the constants above stay the defaults (and what guests get).
-const ownNum = (env, key, fallback) => {
-  const v = env.IS_GUEST ? NaN : Number(env[key]);
+// The owner's installation, set in wrangler.toml [vars]; the constants above stay the defaults.
+// Guests never get the owner's values: theirs come from GUEST_CUTOFF_SOC / GUEST_SOC_ALERTS (one
+// setting for all guests), and without those from the same defaults.
+const setNum = (value, fallback) => {
+  const v = Number(value);
   return Number.isFinite(v) && v > 0 ? v : fallback;
 };
+const ownNum = (env, key, fallback) => (env.IS_GUEST ? fallback : setNum(env[key], fallback));
 /** SOC at which the inverter shuts down (its Shutdown setting): runtime is counted down to it. */
-const cutoffSoc = (env) => ownNum(env, "CUTOFF_SOC", CUTOFF_SOC);
+const cutoffSoc = (env) => setNum(env.IS_GUEST ? env.GUEST_CUTOFF_SOC : env.CUTOFF_SOC, CUTOFF_SOC);
 /** Low-battery alert levels, high → low, e.g. SOC_ALERTS = "40,25". */
 const socAlerts = (env) => {
-  const list = env.IS_GUEST ? [] : String(env.SOC_ALERTS || "").split(",").map((x) => Number(x.trim()))
+  const list = String((env.IS_GUEST ? env.GUEST_SOC_ALERTS : env.SOC_ALERTS) || "").split(",").map((x) => Number(x.trim()))
     .filter((x) => Number.isFinite(x) && x > 0 && x < 100);
   return list.length ? list.sort((a, b) => b - a) : SOC_ALERTS;
 };
