@@ -24,6 +24,10 @@ OWNER_INVERTER_W = "5000"
 # On-grid limit: the apartment's main breaker, ABB S191 B40 (40 A x 230 V = 9.2 kW). It is below the
 # inverter's own passthrough (nameplate 11500 W / 50 A) and below the ZUBR CV2-50 relay (50 A).
 OWNER_BYPASS_W = "9200"
+# Guests (other households connected through /invite) share one setting: their inverters' Shutdown
+# level and matching alert levels. Without these two lines guests get the code defaults (10 %, 30/15 %).
+GUEST_CUTOFF_SOC = "20"
+GUEST_SOC_ALERTS = "40,25"
 
 [[rules]]
 type = "Text"

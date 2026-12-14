@@ -75,6 +75,25 @@ assert.match(sent.at(-1), /Вистачить ≈ 1 д 4 год/);
 await tick(broken, { v: 0, soc: 29 });
 assert.match(sent.at(-1), /поріг 30%/);
 
+// guests: their own shared setting, never the owner's; defaults when it is absent
+reset();
+const guest = { ...base, IS_GUEST: true, BATTERY_WH: "10240", CUTOFF_SOC: "50", SOC_ALERTS: "90,80",
+                GUEST_CUTOFF_SOC: "20", GUEST_SOC_ALERTS: "40,25" };
+await tick(guest, {});
+await tick(guest, { v: 0 });
+assert.match(sent.at(-1), /Вистачить ≈ 21 год 24 хв/);   // (90 − 20) % × 10240 Wh / 335 W; the owner's 50 % is ignored
+await tick(guest, { v: 0, soc: 85 });
+assert.ok(!sent.some((m) => m.includes("поріг")));       // the owner's 90/80 levels are ignored
+await tick(guest, { v: 0, soc: 39 });
+assert.ok(sent.some((m) => /поріг 40%/.test(m)), sent.join("\n---\n"));
+reset();
+const plainGuest = { ...base, IS_GUEST: true, BATTERY_WH: "10240", CUTOFF_SOC: "50", SOC_ALERTS: "90,80" };
+await tick(plainGuest, {});
+await tick(plainGuest, { v: 0 });
+assert.match(sent.at(-1), /Вистачить ≈ 1 д \(/);          // (90 − 10) % × 10240 Wh / 335 W = 24 h 27 min: upstream default
+await tick(plainGuest, { v: 0, soc: 29 });
+assert.ok(sent.some((m) => /поріг 30%/.test(m)), sent.join("\n---\n"));
+
 // the workflow uploads the same self-use figure every 5 minutes: it is written to KV once
 reset();
 const upload = () => worker.fetch(new Request("https://w/cache", { method: "POST", headers: { "X-Cache-Secret": "c" },
